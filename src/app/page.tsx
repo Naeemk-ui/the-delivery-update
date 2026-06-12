@@ -26,7 +26,8 @@ import {
   Apple,
   Play,
   ChevronRight,
-  Home as HomeIcon
+  Home as HomeIcon,
+  Newspaper
 } from "lucide-react";
 
 export default function Home() {
@@ -65,7 +66,7 @@ export default function Home() {
                 Drivers deliver.
               </h1>
               <p className="text-lg text-gray-300 mb-8 leading-relaxed max-w-xl">
-                The Delivery isn't just a courier, and it isn't just one online shop. We are a local marketplace connecting shoppers to nearby stores, restaurants, and essentials—all with fast delivery.
+                The Delivery isn&apos;t just a courier, and it isn&apos;t just one online shop. We are a local marketplace connecting shoppers to nearby stores, restaurants, and essentials—all with fast delivery.
               </p>
               
               <div className="flex flex-wrap items-center gap-4">
@@ -98,7 +99,7 @@ export default function Home() {
               {/* Floating Element 1 */}
               <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="absolute top-20 right-0 lg:-right-12 bg-white text-secondary px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 z-20">
                 <div className="bg-primary/20 p-2 rounded-full text-primary"><ShoppingBag size={20} /></div>
-                <div><p className="text-xs font-bold">New Grocery Order</p><p className="text-[10px] text-gray-500">Mpho's Pizzeria • R340</p></div>
+                <div><p className="text-xs font-bold">New Grocery Order</p><p className="text-[10px] text-gray-500">Mpho&apos;s Pizzeria • R340</p></div>
               </motion.div>
 
               {/* Floating Element 2 */}
@@ -386,6 +387,60 @@ export default function Home() {
             <a href="/categories" className="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-8 py-3 rounded-2xl transition-all">
               Explore All Categories
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================
+          SECTION 6: BLOG PREVIEW
+          ========================================= */}
+      <section className="py-24 bg-neutral-background border-t border-gray-100">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary font-bold px-4 py-2 rounded-full text-sm mb-6">
+                <Newspaper size={16} /> Local Delivery Guides
+              </div>
+              <h2 className="text-4xl font-bold text-secondary mb-4">
+                Grocery, restaurant, pharmacy, florist and delivery guides for South African cities.
+              </h2>
+              <p className="text-neutral-subtle text-lg leading-relaxed mb-8">
+                Explore practical local guides that help customers find nearby grocery stores, restaurants, pharmacies, florists, takeaways and delivery options.
+              </p>
+              <Link href="/blog" className="inline-flex items-center gap-2 bg-secondary hover:bg-secondary-dark text-white px-6 py-3 rounded-xl font-bold transition-all">
+                Visit the Blog <ChevronRight size={18} />
+              </Link>
+            </div>
+
+            <article className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-shadow">
+              <Link href="/blog/delivery-app-polokwane-sandton-midrand-randburg-rosebank-centurion" className="block">
+                <div className="relative aspect-[16/9] bg-gray-100">
+                  <Image
+                    src="/images/blog/delivery-app-polokwane-sandton-midrand-randburg-rosebank-centurion.png"
+                    alt="Customer browsing local delivery app categories with groceries, flowers, parcels and delivery rider nearby"
+                    fill
+                    sizes="(min-width: 1024px) 560px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </Link>
+              <div className="p-6 md:p-8">
+                <p className="text-sm font-bold uppercase tracking-wide text-primary mb-3">
+                  Latest guide
+                </p>
+                <h3 className="text-2xl font-bold text-secondary leading-tight mb-4">
+                  <Link href="/blog/delivery-app-polokwane-sandton-midrand-randburg-rosebank-centurion" className="hover:text-primary transition-colors">
+                    The Delivery App for Polokwane, Sandton, Midrand and More
+                  </Link>
+                </h3>
+                <p className="text-gray-600 leading-relaxed mb-6">
+                  A local delivery app guide covering customers, stores, drivers, groceries, restaurants, pharmacies, flowers, parcels and more.
+                </p>
+                <Link href="/blog/delivery-app-polokwane-sandton-midrand-randburg-rosebank-centurion" className="inline-flex items-center gap-2 text-primary font-bold hover:text-primary-dark transition-colors">
+                  Read the guide <ChevronRight size={18} />
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
       </section>

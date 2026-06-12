@@ -25,7 +25,7 @@ export default function Footer() {
               The <span className="text-primary">Delivery</span>
             </h2>
             <p className="text-sm leading-relaxed mb-6">
-              South Africa's premier local marketplace connecting shoppers with the best neighborhood stores, restaurants, and fast local drivers.
+              South Africa&apos;s premier local marketplace connecting shoppers with the best neighborhood stores, restaurants, and fast local drivers.
             </p>
             
             {/* App Store / Play Store CSS Badges */}
@@ -85,6 +85,7 @@ export default function Footer() {
               <li><Link href="/about-us" className="hover:text-primary transition-colors">About Us</Link></li>
               <li><Link href="/categories" className="hover:text-primary transition-colors">Categories & Areas</Link></li>
               <li><Link href="/how-it-works" className="hover:text-primary transition-colors">How It Works</Link></li>
+              <li><Link href="/blog" className="hover:text-primary transition-colors">Blog</Link></li>
               <li><a href="https://shop.thedelivery.co.za" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Shop Now</a></li>
             </ul>
           </div>

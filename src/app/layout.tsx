@@ -6,8 +6,12 @@ import Chatbot from "@/components/Chatbot"; // <-- Chatbot Imported
 
 // PROPER LOCALIZED & COMPETITOR-OPTIMIZED SEO METADATA
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.thedelivery.co.za"),
   title: "The Delivery | South Africa's Local Multi-Store Marketplace",
   description: "Customers browse. Stores get orders. Drivers deliver. The Delivery is a local multi-store marketplace and delivery network.",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "food delivery app",
     "grocery delivery near me",

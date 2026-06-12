@@ -10,11 +10,6 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
 
-  // Close mobile menu when the route changes
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
-
   // Add a subtle shadow when scrolling down
   useEffect(() => {
     const handleScroll = () => {
@@ -30,6 +25,7 @@ export default function Header() {
     { name: "For Drivers", href: "/for-drivers" },
     { name: "How It Works", href: "/how-it-works" },
     { name: "Categories", href: "/categories" },
+    { name: "Blog", href: "/blog" },
   ];
 
   return (
@@ -42,31 +38,38 @@ export default function Header() {
         <div className="flex justify-between items-center">
           
           {/* Logo */}
-          <Link href="/" className="text-2xl font-bold text-white tracking-tight flex items-center gap-1">
+          <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="text-2xl font-bold text-white tracking-tight flex items-center gap-1">
             The<span className="text-primary">Delivery</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link 
-                key={link.name} 
-                href={link.href}
-                className={`text-sm font-semibold transition-colors hover:text-primary ${
-                  pathname === link.href ? "text-primary" : "text-gray-300"
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+          <nav className="hidden lg:flex items-center gap-6">
+            {navLinks.map((link) => {
+              const isActive =
+                link.href === "/blog"
+                  ? pathname.startsWith("/blog")
+                  : pathname === link.href;
+
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`text-sm font-semibold transition-colors hover:text-primary ${
+                    isActive ? "text-primary" : "text-gray-300"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Desktop CTA Buttons */}
           <div className="hidden lg:flex items-center gap-3">
             {/* Download App */}
-            <a href="/#apps" className="flex items-center gap-1 text-sm font-bold text-white hover:text-primary transition-colors mr-2">
+            <Link href="/#apps" className="flex items-center gap-1 text-sm font-bold text-white hover:text-primary transition-colors mr-2">
               <Smartphone size={16} /> Download App
-            </a>
+            </Link>
             
             {/* Drive With Us */}
             <a href="https://www.thedelivery.co.za/deliveryman/apply" target="_blank" rel="noopener noreferrer" className="bg-white/10 hover:bg-white/20 border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1">
@@ -98,24 +101,32 @@ export default function Header() {
         }`}
       >
         <div className="container mx-auto px-4 flex flex-col space-y-2">
-          {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
-              href={link.href}
-              className={`block px-4 py-3 rounded-xl font-semibold transition-colors ${
-                pathname === link.href ? "bg-primary/10 text-primary" : "text-gray-300 hover:bg-white/5 hover:text-white"
-              }`}
-            >
-              {link.name}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive =
+              link.href === "/blog"
+                ? pathname.startsWith("/blog")
+                : pathname === link.href;
+
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`block px-4 py-3 rounded-xl font-semibold transition-colors ${
+                  isActive ? "bg-primary/10 text-primary" : "text-gray-300 hover:bg-white/5 hover:text-white"
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
           
           <div className="h-px bg-gray-800 my-4"></div>
           
-          <a href="/#apps" className="flex items-center justify-between px-4 py-3 text-gray-300 font-semibold hover:bg-white/5 rounded-xl">
+          <Link href="/#apps" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-gray-300 font-semibold hover:bg-white/5 rounded-xl">
             <div className="flex items-center gap-2"><Smartphone size={18} /> Download App</div>
             <ChevronRight size={18} />
-          </a>
+          </Link>
           
           <a href="https://www.thedelivery.co.za/deliveryman/apply" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-4 py-3 text-white bg-white/5 hover:bg-white/10 font-semibold rounded-xl mt-2 border border-white/10">
             <div className="flex items-center gap-2"><Bike size={18} /> Drive With Us</div>
