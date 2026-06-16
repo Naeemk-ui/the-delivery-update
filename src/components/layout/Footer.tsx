@@ -31,7 +31,7 @@ export default function Footer() {
             {/* App Store / Play Store CSS Badges */}
             <div className="flex flex-col space-y-3 mb-6">
               <a 
-                href="https://apps.apple.com/us/app/the-delivery/id6743215791" 
+                href="https://apps.apple.com/za/app/the-delivery/id6743215791" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-2.5 rounded-xl transition-all w-max shadow-lg"

@@ -172,7 +172,7 @@ export default function AboutUs() {
             <a href="https://thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-2xl font-bold transition-all w-full sm:w-auto text-center shadow-lg">
               Partner Your Store
             </a>
-            <a href="https://apps.apple.com/us/app/the-delivery/id6743215791" target="_blank" rel="noopener noreferrer" className="bg-secondary hover:bg-black text-white px-8 py-4 rounded-2xl font-bold transition-all w-full sm:w-auto text-center">
+            <a href="https://apps.apple.com/za/app/the-delivery/id6743215791" target="_blank" rel="noopener noreferrer" className="bg-secondary hover:bg-black text-white px-8 py-4 rounded-2xl font-bold transition-all w-full sm:w-auto text-center">
               Download the App
             </a>
           </div>

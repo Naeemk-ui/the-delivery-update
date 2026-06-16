@@ -145,7 +145,7 @@ export default function Home() {
               </p>
               
               <div className="space-y-3 relative z-10">
-                <a href="https://apps.apple.com/us/app/the-delivery/id6743215791" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
+                <a href="https://apps.apple.com/za/app/the-delivery/id6743215791" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
                   <Apple size={24} className="text-white" />
                   <div className="flex flex-col text-left">
                     <span className="text-[10px] leading-none text-gray-400 mb-1">Download on the</span>
@@ -185,7 +185,7 @@ export default function Home() {
               </a>
 
               <div className="space-y-3 relative z-10 mt-auto">
-                <a href="https://apps.apple.com/us/app/the-delivery-store-app/id6743215852" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
+                <a href="https://apps.apple.com/za/app/the-delivery-store-app/id6743215852" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
                   <Apple size={24} className="text-white" />
                   <div className="flex flex-col text-left">
                     <span className="text-[10px] leading-none text-gray-400 mb-1">Download on the</span>
@@ -225,7 +225,7 @@ export default function Home() {
               </a>
               
               <div className="space-y-3 relative z-10 mt-auto">
-                <a href="https://apps.apple.com/us/app/the-delivery-driver-app/id6743215798" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
+                <a href="https://apps.apple.com/za/app/the-delivery-driver-app/id6743215798" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
                   <Apple size={24} className="text-white" />
                   <div className="flex flex-col text-left">
                     <span className="text-[10px] leading-none text-gray-400 mb-1">Download on the</span>
