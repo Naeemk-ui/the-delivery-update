@@ -34,6 +34,7 @@ export default function PrivacyPolicy() {
               <li><strong>Personal Data:</strong> Personally identifiable information, such as your name, delivery address, email address, and telephone number, that you voluntarily give to us when you register with the Application or when you choose to participate in various activities related to the Application.</li>
               <li><strong>Location Data:</strong> We may request access or permission to track location-based information from your mobile device, either continuously or while you are using our Application, to provide accurate delivery tracking and location-based services.</li>
               <li><strong>Financial Data:</strong> Financial information, such as data related to your payment method (e.g., valid credit card number, card brand, expiration date) that we may collect when you purchase, order, return, exchange, or request information about our services. All payment data is stored and processed by our secure payment processors.</li>
+              <li><strong>Analytics and Advertising Data:</strong> We may collect website, app, device, campaign, referral, click, download, registration, cart, checkout, and purchase interaction data through analytics and advertising tools, including Google Analytics, Google Tag Manager, Firebase, and similar measurement services.</li>
             </ul>
 
             <h2 className="text-xl font-bold text-secondary mt-8 mb-4">2. How We Use Your Information</h2>
@@ -44,6 +45,7 @@ export default function PrivacyPolicy() {
               <li>Facilitate the delivery of your orders by sharing necessary details (like your address and phone number) with our Merchant partners and delivery Drivers.</li>
               <li>Send you push notifications regarding your order status.</li>
               <li>Improve our app performance, routing algorithms, and customer service</li>
+              <li>Measure advertising performance, attribute app downloads or web orders to campaigns, build remarketing audiences, and show more relevant offers, subject to applicable laws and platform settings.</li>
             </ul>
 
             <h2 className="text-xl font-bold text-secondary mt-8 mb-4">3. Disclosure of Your Information</h2>
@@ -51,6 +53,7 @@ export default function PrivacyPolicy() {
             <ul className="list-disc pl-6 space-y-3">
               <li><strong>To Merchants and Drivers:</strong> We share your order details, delivery address, and contact number with the specific store you ordered from and the independent driver assigned to your order so they can successfully prepare and deliver your items.</li>
               <li><strong>Third-Party Service Providers:</strong> We may share your information with third parties that perform services for us or on our behalf, including payment processing, data analysis, email delivery, hosting services, and customer service assistance.</li>
+              <li><strong>Analytics and Advertising Partners:</strong> We may share limited event and device information with analytics and advertising partners to measure campaign performance, understand app and website usage, and support remarketing or conversion tracking.</li>
               <li><strong>By Law or to Protect Rights:</strong> If we believe the release of information about you is necessary to respond to legal process, to investigate or remedy potential violations of our policies, or to protect the rights, property, and safety of others.</li>
             </ul>
 
