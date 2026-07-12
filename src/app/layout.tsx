@@ -62,6 +62,18 @@ export default function RootLayout({
             })(window,document,'script','dataLayer','GTM-PCDSNS9K');
           `}
         </Script>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-G9FC403ZC8"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-main-site" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function(){dataLayer.push(arguments);};
+            window.gtag('js', new Date());
+            window.gtag('config', 'G-G9FC403ZC8');
+          `}
+        </Script>
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-PCDSNS9K"

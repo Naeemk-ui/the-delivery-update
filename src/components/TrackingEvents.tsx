@@ -4,13 +4,22 @@ import { useEffect } from "react";
 
 declare global {
   interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
 const pushDataLayer = (payload: Record<string, unknown>) => {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(payload);
+
+  const { event, ...eventParameters } = payload;
+  if (typeof event !== "string") return;
+
+  window.gtag = window.gtag || ((...args: unknown[]) => {
+    window.dataLayer?.push(args);
+  });
+  window.gtag("event", event, eventParameters);
 };
 
 const getAppDownloadMeta = (href: string) => {
@@ -24,7 +33,7 @@ const getAppDownloadMeta = (href: string) => {
           : "unknown";
 
     return {
-      event: "app_download_click",
+      event: "app_download_android_click",
       app_platform: "android",
       app_role: appRole,
     };
@@ -40,7 +49,7 @@ const getAppDownloadMeta = (href: string) => {
           : "unknown";
 
     return {
-      event: "app_download_click",
+      event: "app_download_ios_click",
       app_platform: "ios",
       app_role: appRole,
     };
