@@ -1,16 +1,26 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: '/deliveryman/apply',
+        destination: 'https://thedelivery.co.za/deliveryman/apply',
+        permanent: false,
+      },
+      {
+        source: '/vendor/apply',
+        destination: 'https://thedelivery.co.za/vendor/apply',
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
-    // Points to your live backend. 
+    // Points localization requests to the live backend.
     const legacyHost = process.env.LEGACY_BACKEND_URL || 'https://thedelivery.co.za';
 
     return {
       beforeFiles: [
-        // Preserved Onboarding Flows
-        { source: '/vendor/apply', destination: `${legacyHost}/vendor/apply` },
-        { source: '/deliveryman/apply', destination: `${legacyHost}/deliveryman/apply` },
-
         // Localization
         { source: '/lang/:path*', destination: `${legacyHost}/lang/:path*` },
       ],

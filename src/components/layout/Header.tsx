@@ -72,12 +72,12 @@ export default function Header() {
             </Link>
             
             {/* Drive With Us */}
-            <a href="https://www.thedelivery.co.za/deliveryman/apply" target="_blank" rel="noopener noreferrer" className="bg-white/10 hover:bg-white/20 border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1">
+            <a href="https://thedelivery.co.za/deliveryman/apply" target="_blank" rel="noopener noreferrer" className="bg-white/10 hover:bg-white/20 border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1">
               <Bike size={16} /> Drive With Us
             </a>
 
             {/* Partner Store */}
-            <a href="https://www.thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md flex items-center gap-1">
+            <a href="https://thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md flex items-center gap-1">
               <Store size={16} /> Partner Your Store
             </a>
           </div>
@@ -128,12 +128,12 @@ export default function Header() {
             <ChevronRight size={18} />
           </Link>
           
-          <a href="https://www.thedelivery.co.za/deliveryman/apply" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-4 py-3 text-white bg-white/5 hover:bg-white/10 font-semibold rounded-xl mt-2 border border-white/10">
+          <a href="https://thedelivery.co.za/deliveryman/apply" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-4 py-3 text-white bg-white/5 hover:bg-white/10 font-semibold rounded-xl mt-2 border border-white/10">
             <div className="flex items-center gap-2"><Bike size={18} /> Drive With Us</div>
             <ChevronRight size={18} />
           </a>
 
-          <a href="https://www.thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-4 py-3 bg-primary text-white font-bold rounded-xl mt-2 shadow-lg">
+          <a href="https://thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-4 py-3 bg-primary text-white font-bold rounded-xl mt-2 shadow-lg">
             <div className="flex items-center gap-2"><Store size={18} /> Partner Your Store</div>
             <ChevronRight size={18} />
           </a>

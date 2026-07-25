@@ -375,7 +375,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 florists, takeaways and delivery near them.
               </p>
               <a
-                href="https://www.thedelivery.co.za/vendor/apply"
+                href="https://thedelivery.co.za/vendor/apply"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-white transition hover:bg-primary-dark"

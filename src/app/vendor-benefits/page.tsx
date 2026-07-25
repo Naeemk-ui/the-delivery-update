@@ -53,7 +53,7 @@ export default function VendorBenefits() {
                 We don’t just deliver your orders. We bring the customers to you. Join South Africa's fastest-growing local marketplace and watch your revenue multiply.
               </p>
               <div className="flex flex-wrap gap-4">
-                <a href="https://www.thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-primary/30 flex items-center gap-2 text-lg">
+                <a href="https://thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-primary/30 flex items-center gap-2 text-lg">
                   Register My Store <ArrowRight size={20} />
                 </a>
               </div>
@@ -266,7 +266,7 @@ export default function VendorBenefits() {
           <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
             Registration takes less than 5 minutes. Open your digital doors to thousands of local customers today.
           </p>
-          <a href="https://www.thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-secondary text-white hover:bg-black px-10 py-5 rounded-2xl font-bold text-lg transition-all shadow-2xl hover:scale-105">
+          <a href="https://thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-secondary text-white hover:bg-black px-10 py-5 rounded-2xl font-bold text-lg transition-all shadow-2xl hover:scale-105">
             <Store size={24} /> Partner Your Store Now
           </a>
         </div>

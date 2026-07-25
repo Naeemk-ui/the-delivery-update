@@ -52,7 +52,7 @@ export default function ForStores() {
               </p>
               <div className="flex flex-wrap gap-4">
                 {/* Updated to live URL */}
-                <a href="https://www.thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-lg hover:shadow-primary/30 flex items-center gap-2">
+                <a href="https://thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-lg hover:shadow-primary/30 flex items-center gap-2">
                   Start Store Registration <ChevronRight size={20} />
                 </a>
                 <a href="#calculator" className="bg-white text-secondary border border-gray-200 hover:border-secondary px-8 py-4 rounded-2xl font-bold transition-all">
@@ -211,7 +211,7 @@ export default function ForStores() {
               </div>
 
               {/* Updated to live URL */}
-              <a href="https://www.thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-2xl font-bold transition-all text-center shadow-lg relative z-10">
+              <a href="https://thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-2xl font-bold transition-all text-center shadow-lg relative z-10">
                 List My Store
               </a>
             </div>

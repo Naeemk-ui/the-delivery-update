@@ -59,7 +59,7 @@ export default function ForDrivers() {
               </p>
               
               <div className="flex flex-wrap gap-4">
-                <a href="/deliveryman/apply" className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-lg hover:shadow-primary/30 flex items-center gap-2">
+                <a href="https://thedelivery.co.za/deliveryman/apply" className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-lg hover:shadow-primary/30 flex items-center gap-2">
                   Apply to Drive <ChevronRight size={20} />
                 </a>
                 <a href="#earnings" className="bg-transparent border border-gray-400 hover:border-white hover:bg-white hover:text-secondary text-white px-8 py-4 rounded-2xl font-bold transition-all">
@@ -235,7 +235,7 @@ export default function ForDrivers() {
                 <p className="text-xs text-gray-500 text-center mt-6">* Estimations include average base pay and tips. Actual earnings may vary based on distance, time, and customer tips.</p>
                 
                 <div className="mt-8 text-center">
-                  <a href="/deliveryman/apply" className="inline-block bg-primary hover:bg-primary-dark text-white px-10 py-4 rounded-2xl font-bold transition-all shadow-lg">
+                  <a href="https://thedelivery.co.za/deliveryman/apply" className="inline-block bg-primary hover:bg-primary-dark text-white px-10 py-4 rounded-2xl font-bold transition-all shadow-lg">
                     Start Driving Today
                   </a>
                 </div>

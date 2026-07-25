@@ -180,7 +180,7 @@ export default function Home() {
                 Manage your orders, update your menu, and track your revenue instantly from your tablet or smartphone.
               </p>
               
-              <a href="https://www.thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="text-accent-green font-bold flex items-center gap-1 hover:gap-2 transition-all mb-8 flex-grow">
+              <a href="https://thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="text-accent-green font-bold flex items-center gap-1 hover:gap-2 transition-all mb-8 flex-grow">
                 Register Your Store <ChevronRight size={18} />
               </a>
 
@@ -220,7 +220,7 @@ export default function Home() {
                 Accept delivery requests, navigate to customers using built-in GPS, and track your daily earnings easily.
               </p>
 
-              <a href="https://www.thedelivery.co.za/deliveryman/apply" target="_blank" rel="noopener noreferrer" className="text-accent-cyan font-bold flex items-center gap-1 hover:gap-2 transition-all mb-8 flex-grow">
+              <a href="https://thedelivery.co.za/deliveryman/apply" target="_blank" rel="noopener noreferrer" className="text-accent-cyan font-bold flex items-center gap-1 hover:gap-2 transition-all mb-8 flex-grow">
                 Register to Drive <ChevronRight size={18} />
               </a>
               

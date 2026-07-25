@@ -196,7 +196,7 @@ export default function BlogPage() {
                 who are already searching for delivery.
               </p>
               <a
-                href="https://www.thedelivery.co.za/vendor/apply"
+                href="https://thedelivery.co.za/vendor/apply"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 font-bold text-white transition hover:bg-primary-dark"

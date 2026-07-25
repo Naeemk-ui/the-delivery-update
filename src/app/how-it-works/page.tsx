@@ -273,7 +273,7 @@ export default function HowItWorks() {
             <a href="https://shop.thedelivery.co.za" target="_blank" rel="noopener noreferrer" className="bg-white text-primary hover:bg-gray-100 px-8 py-4 rounded-2xl font-bold transition-all shadow-lg">
               Start Shopping
             </a>
-            <a href="/vendor/apply" className="bg-primary-dark border border-white/20 hover:border-white text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-lg">
+            <a href="https://thedelivery.co.za/vendor/apply" className="bg-primary-dark border border-white/20 hover:border-white text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-lg">
               Add Your Store
             </a>
           </div>

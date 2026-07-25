@@ -172,7 +172,7 @@ export default function CategoriesAndAreas() {
               <a href="mailto:support@thedelivery.co.za" className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-2xl font-bold transition-all">
                 Request Your Area
               </a>
-              <a href="/vendor/apply" className="bg-transparent border border-gray-500 hover:border-white text-white px-8 py-4 rounded-2xl font-bold transition-all">
+              <a href="https://thedelivery.co.za/vendor/apply" className="bg-transparent border border-gray-500 hover:border-white text-white px-8 py-4 rounded-2xl font-bold transition-all">
                 Partner Your Store
               </a>
             </div>
