@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link"; // ADDED THIS
-import { motion } from "framer-motion";
+import Link from "next/link";
 import { 
   Store, 
   ShoppingBag, 
@@ -22,7 +19,6 @@ import {
   Smartphone,
   Cake,
   Sparkles,
-  LogIn,
   Apple,
   Play,
   ChevronRight,
@@ -37,77 +33,34 @@ export default function Home() {
       {/* =========================================
           SECTION 1: DARK HERO
           ========================================= */}
-      <section className="relative bg-secondary text-white overflow-hidden py-24 lg:py-32">
-        <div className="absolute inset-0 opacity-20 pointer-events-none">
-          <Image 
-            src="/images/bg-dark-map-route.png" 
-            alt="Map Route Background" 
-            fill 
-            className="object-cover"
-            priority
-          />
+      <section className="relative overflow-hidden bg-secondary pt-28 pb-14 text-white sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
+        <div className="pointer-events-none absolute inset-0 opacity-20">
+          <Image src="/images/bg-dark-map-route.png" alt="" fill sizes="100vw" className="object-cover" />
         </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="max-w-2xl"
-            >
-              <div className="text-accent-cyan font-semibold tracking-wide uppercase text-sm mb-4">
-                South Africa’s Local Multi-Store Marketplace
-              </div>
-              <h1 className="text-5xl lg:text-7xl font-bold leading-tight mb-6">
-                Customers browse. <br/>
-                <span className="text-primary">Stores get orders.</span> <br/>
-                Drivers deliver.
-              </h1>
-              <p className="text-lg text-gray-300 mb-8 leading-relaxed max-w-xl">
-                The Delivery isn&apos;t just a courier, and it isn&apos;t just one online shop. We are a local marketplace connecting shoppers to nearby stores, restaurants, and essentials—all with fast delivery.
-              </p>
-              
-              <div className="flex flex-wrap items-center gap-4">
-                <a href="#apps" className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-lg flex items-center gap-2">
-                  <Smartphone size={20} /> Download the App
-                </a>
-                
-                <a href="https://www.thedelivery.co.za/login/seller" target="_blank" rel="noopener noreferrer" className="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-4 rounded-2xl font-bold transition-all flex items-center gap-2 backdrop-blur-sm">
-                  <LogIn size={20} /> Seller Portal Login
-                </a>
-              </div>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative h-[500px] lg:h-[600px] w-full flex justify-center items-center"
-            >
-              <div className="relative w-64 h-[500px] lg:w-80 lg:h-[600px] z-10">
-                <Image 
-                  src="/images/mockup-user-app.png" 
-                  alt="The Delivery App on Mobile" 
-                  fill 
-                  className="object-contain drop-shadow-2xl"
-                  priority
-                />
-              </div>
-
-              {/* Floating Element 1 */}
-              <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="absolute top-20 right-0 lg:-right-12 bg-white text-secondary px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 z-20">
-                <div className="bg-primary/20 p-2 rounded-full text-primary"><ShoppingBag size={20} /></div>
-                <div><p className="text-xs font-bold">New Grocery Order</p><p className="text-[10px] text-gray-500">Mpho&apos;s Pizzeria • R340</p></div>
-              </motion.div>
-
-              {/* Floating Element 2 */}
-              <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }} className="absolute bottom-32 left-0 lg:-left-12 bg-white text-secondary px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 z-20">
-                <div className="bg-accent-cyan/20 p-2 rounded-full text-accent-cyan"><Bike size={20} /></div>
-                <div><p className="text-xs font-bold">Driver Assigned</p><p className="text-[10px] text-gray-500">Arriving in 15 mins</p></div>
-              </motion.div>
-            </motion.div>
+        <div className="container relative z-10 mx-auto grid items-center gap-12 px-4 lg:grid-cols-2">
+          <div className="max-w-2xl">
+            <h1 className="mb-5 text-4xl leading-tight font-bold sm:text-5xl lg:text-7xl">
+              Shop local. <span className="text-accent-cyan">Get it delivered.</span>
+            </h1>
+            <p className="mb-8 max-w-xl text-lg leading-relaxed text-gray-300">
+              Order from nearby shops and restaurants. Enter your address to see what’s available for delivery.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <a href="https://shop.thedelivery.co.za/" className="flex items-center gap-2 rounded-2xl bg-primary px-6 py-4 font-bold text-white transition-colors hover:bg-primary-dark">
+                <ShoppingBag size={20} aria-hidden="true" /> Shop near me
+              </a>
+              <a href="#apps" className="flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 py-4 font-bold text-white transition-colors hover:bg-white/20">
+                <Smartphone size={20} aria-hidden="true" /> Get the app
+              </a>
+            </div>
+            <Link href="/contact-us" className="mt-5 inline-flex text-gray-200 underline underline-offset-4 hover:text-white">
+              Track an order or get help
+            </Link>
+          </div>
+          <div className="relative hidden h-[470px] items-center justify-center lg:flex">
+            <div className="relative h-full w-80">
+              <Image src="/images/mockup-user-app.png" alt="The Delivery app" fill sizes="320px" className="object-contain" />
+            </div>
           </div>
         </div>
       </section>
@@ -127,11 +80,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             
             {/* 1. USER APP */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
+            <div
               className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-xl transition-shadow relative overflow-hidden group"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
@@ -160,14 +109,10 @@ export default function Home() {
                   </div>
                 </a>
               </div>
-            </motion.div>
+            </div>
 
             {/* 2. STORE APP */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.1 }}
+            <div
               className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-xl transition-shadow relative overflow-hidden group"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-accent-green/5 rounded-full blur-2xl group-hover:bg-accent-green/10 transition-colors"></div>
@@ -200,14 +145,10 @@ export default function Home() {
                   </div>
                 </a>
               </div>
-            </motion.div>
+            </div>
 
             {/* 3. DRIVER APP */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.2 }}
+            <div
               className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-xl transition-shadow relative overflow-hidden group"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-accent-cyan/5 rounded-full blur-2xl group-hover:bg-accent-cyan/10 transition-colors"></div>
@@ -240,7 +181,7 @@ export default function Home() {
                   </div>
                 </a>
               </div>
-            </motion.div>
+            </div>
 
           </div>
         </div>
