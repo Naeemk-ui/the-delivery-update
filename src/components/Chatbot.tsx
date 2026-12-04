@@ -10,6 +10,23 @@ type ChatMessage = {
   content: string;
 };
 
+const helpLinks = [
+  "https://shop.thedelivery.co.za/",
+  "https://thedelivery.co.za/vendor/apply",
+  "https://thedelivery.co.za/deliveryman/apply",
+  "https://app.thedelivery.co.za/contact-us",
+  "hello@thedelivery.co.za",
+];
+
+function replyWithLinks(text: string) {
+  return text.split(/(https?:\/\/[^\s)\]]+|hello@thedelivery\.co\.za)/g).map((part, index) => {
+    const link = part.replace(/[.,;!?]+$/, "");
+    const target = link === "https://shop.thedelivery.co.za" ? link + "/" : link;
+    if (!helpLinks.includes(target)) return part;
+    return <span key={index}><a className="font-semibold underline underline-offset-2" href={target.startsWith("https:") ? target : "mailto:" + target}>{link}</a>{part.slice(link.length)}</span>;
+  });
+}
+
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -129,7 +146,7 @@ export default function Chatbot() {
 
             <div className="flex flex-1 flex-col gap-4 overflow-y-auto bg-gray-50 p-4">
               <div className="w-max max-w-[85%] rounded-2xl rounded-tl-sm border border-gray-100 bg-white p-3 text-sm text-gray-800 shadow-sm">
-                I can help you find a shop, register a store or track down help with an order.
+                Ask about shops, registration or orders. OpenAI helps answer your question. Please keep payment, ID and login details out of chat.
               </div>
 
               {messages.map((message) => (
@@ -141,7 +158,7 @@ export default function Chatbot() {
                       : "self-start rounded-tl-sm border border-gray-100 bg-white text-gray-800"
                   }`}
                 >
-                  {message.content || (
+                  {message.content ? (message.role === "assistant" ? replyWithLinks(message.content) : message.content) : (
                     <span className="flex items-center gap-2 text-gray-500">
                       <Loader2 size={14} className="animate-spin" />
                       Thinking...

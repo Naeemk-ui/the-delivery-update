@@ -28,6 +28,8 @@ export default function PrivacyPolicy() {
               At <strong>The Delivery</strong>, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our mobile application. Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the application.
             </p>
             
+            <h2 className="text-xl font-bold text-secondary mt-8 mb-4">Website help assistant</h2>
+            <p>If you choose to ask a question, our server sends your question and recent chat messages to OpenAI to prepare a reply. The assistant provides general guidance. Use the help centre for issues involving a particular order or account. Please keep identity numbers, payment details and passwords out of the chat.</p>
             <h2 className="text-xl font-bold text-secondary mt-8 mb-4">Optional seller menu import</h2>
             <p>When you choose Preview in the Store app, The Delivery sends the menu photo, price-list text or CSV/TXT contents you selected to OpenAI to extract product names, descriptions and prices. Camera metadata is removed from images before they are sent to OpenAI. Use product information only. You can review and edit each draft before submitting it or enter products manually. OpenAI processes the chosen content as a service provider. Its API data controls describe retention and abuse monitoring.</p>
             <p><a href="https://platform.openai.com/docs/guides/your-data" className="font-semibold underline">Read about OpenAI API data controls</a></p>
