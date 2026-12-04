@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, Send, Loader2 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+
 
 type ChatMessage = {
   id: string;
@@ -57,13 +57,10 @@ export default function Chatbot() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ messages: conversation }),
+        body: JSON.stringify({ messages: conversation.slice(-9).map(({role, content}) => ({role, content: content.slice(0,1500)})) }),
       });
 
-      if (!response.ok) {
-        const responseText = await response.text();
-        throw new Error(responseText || "The chat request failed.");
-      }
+      if (!response.ok) throw new Error("Help chat is temporarily unavailable.");
 
       if (!response.body) {
         throw new Error("The chat response did not include a stream.");
@@ -92,6 +89,7 @@ export default function Chatbot() {
       }
 
       assistantText += decoder.decode();
+      if (!assistantText.trim()) throw new Error("No reply received.");
 
       setMessages((currentMessages) =>
         currentMessages.map((message) =>
@@ -100,44 +98,28 @@ export default function Chatbot() {
             : message
         )
       );
-    } catch (caughtError) {
-      const message =
-        caughtError instanceof Error
-          ? caughtError.message
-          : "Something went wrong while contacting the assistant.";
-
-      setError(message);
-      setMessages((currentMessages) =>
-        currentMessages.map((chatMessage) =>
-          chatMessage.id === assistantMessageId
-            ? {
-                ...chatMessage,
-                content: "I hit a problem while replying. Please try again.",
-              }
-            : chatMessage
-        )
-      );
+    } catch {
+      setError("Chat is temporarily unavailable. You can use the help centre below.");
+      setMessages(current => current.filter(item => item.id !== assistantMessageId));
     } finally {
       setIsLoading(false);
     }
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
-      <AnimatePresence>
+    <div className={isOpen ? "fixed right-3 bottom-3 z-40 sm:right-5 sm:bottom-5" : "flex justify-end bg-[#faf8f2] px-5 pb-5 sm:fixed sm:right-5 sm:bottom-5 sm:z-40 sm:bg-transparent sm:p-0"}>
+
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            className="absolute bottom-20 right-0 flex h-[450px] w-80 flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl sm:w-96"
+          <section id="delivery-assistant" role="region" aria-label="Delivery assistant"
+            className="absolute bottom-16 right-0 flex h-[min(28rem,calc(100dvh-6rem))] w-[min(24rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl sm:w-96"
           >
-            <div className="z-10 flex items-center justify-between bg-primary p-4 text-white shadow-md">
+            <div className="z-10 flex items-center justify-between bg-secondary p-4 text-white shadow-md">
               <div>
                 <h3 className="font-bold">The Delivery Support</h3>
-                <p className="text-xs text-white/90">Executive Assistant</p>
+                <p className="text-xs text-white/90">Shopping and account help</p>
               </div>
               <button
+                aria-label="Close assistant"
                 onClick={() => setIsOpen(false)}
                 className="text-white/80 transition-colors hover:text-white"
               >
@@ -147,16 +129,15 @@ export default function Chatbot() {
 
             <div className="flex flex-1 flex-col gap-4 overflow-y-auto bg-gray-50 p-4">
               <div className="w-max max-w-[85%] rounded-2xl rounded-tl-sm border border-gray-100 bg-white p-3 text-sm text-gray-800 shadow-sm">
-                Hi there! I&apos;m Naura The Delivery's assistant. How can I
-                help you today?
+                I can help you find a shop, register a store or track down help with an order.
               </div>
 
               {messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`max-w-[85%] rounded-2xl p-3 text-sm whitespace-pre-wrap shadow-sm ${
+                  className={`max-w-[85%] rounded-2xl p-3 text-sm whitespace-pre-wrap break-words shadow-sm ${
                     message.role === "user"
-                      ? "self-end rounded-tr-sm bg-primary text-white"
+                      ? "self-end rounded-tr-sm bg-secondary text-white"
                       : "self-start rounded-tl-sm border border-gray-100 bg-white text-gray-800"
                   }`}
                 >
@@ -178,6 +159,7 @@ export default function Chatbot() {
               <div ref={messagesEndRef} />
             </div>
 
+            <a href="/contact-us" className="border-t px-4 py-2 text-sm font-semibold underline underline-offset-2">Order and account help</a>
             <form
               onSubmit={handleSubmit}
               className="flex gap-2 border-t border-gray-100 bg-white p-3"
@@ -185,27 +167,29 @@ export default function Chatbot() {
               <input
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
-                placeholder="Type your message..."
-                className="w-full rounded-xl bg-gray-100 px-4 py-2 text-sm outline-none transition-all focus:ring-2 focus:ring-primary/20"
+                aria-label="Your question" maxLength={1500}
+                placeholder="Ask a question"
+                className="min-w-0 flex-1 rounded-xl bg-gray-100 px-4 py-2 text-sm outline-none transition-all focus:ring-2 focus:ring-primary/20"
                 disabled={isLoading}
               />
               <button
-                type="submit"
+                aria-label="Send question" type="submit"
                 disabled={isLoading || !input.trim()}
-                className="rounded-xl bg-primary p-2 text-white transition-colors hover:bg-primary-dark disabled:opacity-50"
+                className="rounded-xl bg-secondary p-2 text-white transition-colors hover:bg-primary-dark disabled:opacity-50"
               >
                 <Send size={18} />
               </button>
             </form>
-          </motion.div>
+          </section>
         )}
-      </AnimatePresence>
+
 
       <button
+        aria-label={isOpen ? "Close help chat" : "Open help chat"} aria-expanded={isOpen} aria-controls="delivery-assistant"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-xl transition-transform hover:scale-110 hover:shadow-primary/40"
+        className="flex min-h-12 items-center justify-center gap-2 rounded-full px-4 sm:size-14 sm:p-0 bg-secondary text-white shadow-xl transition-transform hover:scale-110 hover:shadow-primary/40"
       >
-        {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
+        {isOpen ? <X size={24} /> : <MessageCircle size={24} />}{!isOpen && <span className="font-semibold sm:hidden">Ask for help</span>}
       </button>
     </div>
   );

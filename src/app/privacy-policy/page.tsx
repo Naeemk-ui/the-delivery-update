@@ -18,7 +18,7 @@ export default function PrivacyPolicy() {
             </div>
             <div>
               <h1 className="text-3xl md:text-4xl font-bold text-secondary">Privacy Policy</h1>
-              <p className="text-gray-500 mt-2">Last updated: {new Date().toLocaleDateString('en-ZA')}</p>
+              <p className="text-gray-500 mt-2">Last updated 4 December 2026</p>
             </div>
           </div>
 
@@ -28,6 +28,10 @@ export default function PrivacyPolicy() {
               At <strong>The Delivery</strong>, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our mobile application. Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the application.
             </p>
             
+            <h2 className="text-xl font-bold text-secondary mt-8 mb-4">Optional seller menu import</h2>
+            <p>When you choose Preview in the Store app, The Delivery sends the menu photo, price-list text or CSV/TXT contents you selected to OpenAI to extract product names, descriptions and prices. Camera metadata is removed from images before they are sent to OpenAI. Use product information only. You can review and edit each draft before submitting it or enter products manually. OpenAI processes the chosen content as a service provider. Its API data controls describe retention and abuse monitoring.</p>
+            <p><a href="https://platform.openai.com/docs/guides/your-data" className="font-semibold underline">Read about OpenAI API data controls</a></p>
+
             <h2 className="text-xl font-bold text-secondary mt-8 mb-4">1. Information We Collect</h2>
             <p>We may collect information about you in a variety of ways. The information we may collect via the Application includes:</p>
             <ul className="list-disc pl-6 space-y-3">

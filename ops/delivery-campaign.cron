@@ -1,0 +1,2 @@
+# Delivery production host uses UTC. Monday 03:15 UTC is 05:15 in South Africa.
+15 3 * * 1 www-data cd /var/www/thedelivery.co.za/public_html && /usr/bin/php /usr/local/lib/delivery-campaign/refresh.php

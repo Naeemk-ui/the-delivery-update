@@ -1,391 +1,75 @@
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  Store, 
-  ShoppingBag, 
-  Bike, 
-  Check, 
-  X,
-  Utensils,
-  ShoppingCart,
-  Flower,
-  BookOpen,
-  Baby,
-  Beef,
-  Droplet,
-  Package,
-  Pill,
-  Dog,
-  Smartphone,
-  Cake,
-  Sparkles,
-  Apple,
-  Play,
-  ChevronRight,
-  Home as HomeIcon,
-  Newspaper
-} from "lucide-react";
+import { ArrowRight, BookOpen, CakeSlice, Flower2, ShoppingBasket, Store, Utensils } from "lucide-react";
+
+const shop = "https://shop.thedelivery.co.za/";
+const departments = [
+  { name: "Groceries", icon: ShoppingBasket, tone: "bg-[#e3eee0] text-[#385437]" },
+  { name: "Restaurants", icon: Utensils, tone: "bg-[#ffe3ce] text-[#873c1f]" },
+  { name: "Flowers & gifts", icon: Flower2, tone: "bg-[#f8dce6] text-[#73304d]" },
+  { name: "Books & stationery", icon: BookOpen, tone: "bg-[#e2e6f5] text-[#41476b]" },
+  { name: "Bakeries", icon: CakeSlice, tone: "bg-[#f5ebd1] text-[#604a25]" },
+  { name: "Spaza shops", icon: Store, tone: "bg-[#dcebee] text-[#34535a]" },
+];
+const apps = [
+  { title: "Shop with The Delivery", detail: "Find nearby stores, place an order and follow its progress.", ios: "the-delivery/id6743215791", android: "com.thedelivery.co.za.user" },
+  { title: "Sell with The Delivery", detail: "List your products, manage incoming orders and see your earnings.", ios: "the-delivery-store-app/id6743215852", android: "com.thedelivery.store_app", link: "https://thedelivery.co.za/vendor/apply", action: "Register your store" },
+  { title: "Drive with The Delivery", detail: "See delivery requests, find your next stop and check your trips.", ios: "the-delivery-driver-app/id6743215798", android: "com.thedelivery.driver_app", link: "https://thedelivery.co.za/deliveryman/apply", action: "Apply to drive" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen">
-      
-      {/* =========================================
-          SECTION 1: DARK HERO
-          ========================================= */}
-      <section className="relative overflow-hidden bg-secondary pt-28 pb-14 text-white sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
-        <div className="pointer-events-none absolute inset-0 opacity-20">
-          <Image src="/images/bg-dark-map-route.png" alt="" fill sizes="100vw" className="object-cover" />
+    <div className="pt-16 bg-[#faf8f2] text-secondary">
+      <section className="mx-auto grid max-w-7xl items-center gap-7 px-5 py-8 sm:px-8 md:py-14 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
+        <div>
+          <h1 className="max-w-xl text-[clamp(2.65rem,6vw,5.6rem)] leading-[1.02] font-bold tracking-[-0.055em]">Your local shops, delivered.</h1>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#49534d]">From fresh bread to a last-minute gift, find out what shops near you can deliver to your door.</p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href={shop} className="inline-flex min-h-12 items-center gap-3 rounded-full bg-secondary px-6 py-3 font-semibold text-white hover:bg-[#263e40]">Shop near me <ArrowRight size={19} aria-hidden="true" /></a>
+            <a href="#apps" className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4">Get the app</a>
+          </div>
         </div>
-        <div className="container relative z-10 mx-auto grid items-center gap-12 px-4 lg:grid-cols-2">
-          <div className="max-w-2xl">
-            <h1 className="mb-5 text-4xl leading-tight font-bold sm:text-5xl lg:text-7xl">
-              Shop local. <span className="text-accent-cyan">Get it delivered.</span>
-            </h1>
-            <p className="mb-8 max-w-xl text-lg leading-relaxed text-gray-300">
-              Order from nearby shops and restaurants. Enter your address to see what’s available for delivery.
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <a href="https://shop.thedelivery.co.za/" className="flex items-center gap-2 rounded-2xl bg-primary px-6 py-4 font-bold text-white transition-colors hover:bg-primary-dark">
-                <ShoppingBag size={20} aria-hidden="true" /> Shop near me
-              </a>
-              <a href="#apps" className="flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 py-4 font-bold text-white transition-colors hover:bg-white/20">
-                <Smartphone size={20} aria-hidden="true" /> Get the app
-              </a>
-            </div>
-            <Link href="/contact-us" className="mt-5 inline-flex text-gray-200 underline underline-offset-4 hover:text-white">
-              Track an order or get help
-            </Link>
-          </div>
-          <div className="relative hidden h-[470px] items-center justify-center lg:flex">
-            <div className="relative h-full w-80">
-              <Image src="/images/mockup-user-app.png" alt="The Delivery app" fill sizes="320px" className="object-contain" />
-            </div>
-          </div>
+        <div className="overflow-hidden rounded-3xl bg-[#e9ba96]">
+          <Image src="/campaigns/local-market" alt="A selection of everyday finds from the local marketplace" width={960} height={640} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 53vw, (min-width: 600px) 90vw, 96vw" preload className="aspect-[1.7] w-full object-cover lg:aspect-[1.4]" />
         </div>
       </section>
-
-      {/* =========================================
-          SECTION 2: THE APP ECOSYSTEM 
-          ========================================= */}
-      <section className="py-24 bg-neutral-background" id="apps">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-secondary mb-4">One Ecosystem. Three Powerful Apps.</h2>
-            <p className="text-neutral-subtle text-lg max-w-2xl mx-auto">
-              Whether you are craving a meal, running a local business, or looking to earn on your own schedule—we have a custom app built just for you.
-            </p>
+      <section className="border-y border-[#deded1] bg-white">
+        <div className="mx-auto max-w-7xl px-5 py-9 sm:px-8 lg:py-12">
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Explore departments</h2>
+            <Link href="/categories" className="font-semibold underline underline-offset-4">All departments</Link>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            {/* 1. USER APP */}
-            <div
-              className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-xl transition-shadow relative overflow-hidden group"
-            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
-              
-              <div className="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6 relative z-10">
-                <ShoppingBag size={32} />
-              </div>
-              <h3 className="text-2xl font-bold text-secondary mb-3 relative z-10">For Customers</h3>
-              <p className="text-gray-500 mb-8 flex-grow relative z-10">
-                Order from hundreds of local stores and track your delivery in real-time. Fast, secure, and incredibly easy.
-              </p>
-              
-              <div className="space-y-3 relative z-10">
-                <a href="https://apps.apple.com/za/app/the-delivery/id6743215791" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
-                  <Apple size={24} className="text-white" />
-                  <div className="flex flex-col text-left">
-                    <span className="text-[10px] leading-none text-gray-400 mb-1">Download on the</span>
-                    <span className="text-sm font-bold text-white leading-none">App Store</span>
-                  </div>
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=com.thedelivery.co.za.user" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
-                  <Play size={20} className="text-white fill-white ml-1" />
-                  <div className="flex flex-col text-left ml-1">
-                    <span className="text-[10px] leading-none text-gray-400 mb-1">GET IT ON</span>
-                    <span className="text-sm font-bold text-white leading-none">Google Play</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            {/* 2. STORE APP */}
-            <div
-              className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-xl transition-shadow relative overflow-hidden group"
-            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-accent-green/5 rounded-full blur-2xl group-hover:bg-accent-green/10 transition-colors"></div>
-              
-              <div className="w-16 h-16 bg-accent-green/10 text-accent-green rounded-2xl flex items-center justify-center mb-6 relative z-10">
-                <Store size={32} />
-              </div>
-              <h3 className="text-2xl font-bold text-secondary mb-3 relative z-10">For Stores</h3>
-              <p className="text-gray-500 mb-6 relative z-10">
-                Manage your orders, update your menu, and track your revenue instantly from your tablet or smartphone.
-              </p>
-              
-              <a href="https://thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="text-accent-green font-bold flex items-center gap-1 hover:gap-2 transition-all mb-8 flex-grow">
-                Register Your Store <ChevronRight size={18} />
-              </a>
-
-              <div className="space-y-3 relative z-10 mt-auto">
-                <a href="https://apps.apple.com/za/app/the-delivery-store-app/id6743215852" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
-                  <Apple size={24} className="text-white" />
-                  <div className="flex flex-col text-left">
-                    <span className="text-[10px] leading-none text-gray-400 mb-1">Download on the</span>
-                    <span className="text-sm font-bold text-white leading-none">App Store</span>
-                  </div>
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=com.thedelivery.store_app&pli=1" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
-                  <Play size={20} className="text-white fill-white ml-1" />
-                  <div className="flex flex-col text-left ml-1">
-                    <span className="text-[10px] leading-none text-gray-400 mb-1">GET IT ON</span>
-                    <span className="text-sm font-bold text-white leading-none">Google Play</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            {/* 3. DRIVER APP */}
-            <div
-              className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-xl transition-shadow relative overflow-hidden group"
-            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-accent-cyan/5 rounded-full blur-2xl group-hover:bg-accent-cyan/10 transition-colors"></div>
-              
-              <div className="w-16 h-16 bg-accent-cyan/10 text-accent-cyan rounded-2xl flex items-center justify-center mb-6 relative z-10">
-                <Bike size={32} />
-              </div>
-              <h3 className="text-2xl font-bold text-secondary mb-3 relative z-10">For Drivers</h3>
-              <p className="text-gray-500 mb-6 relative z-10">
-                Accept delivery requests, navigate to customers using built-in GPS, and track your daily earnings easily.
-              </p>
-
-              <a href="https://thedelivery.co.za/deliveryman/apply" target="_blank" rel="noopener noreferrer" className="text-accent-cyan font-bold flex items-center gap-1 hover:gap-2 transition-all mb-8 flex-grow">
-                Register to Drive <ChevronRight size={18} />
-              </a>
-              
-              <div className="space-y-3 relative z-10 mt-auto">
-                <a href="https://apps.apple.com/za/app/the-delivery-driver-app/id6743215798" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
-                  <Apple size={24} className="text-white" />
-                  <div className="flex flex-col text-left">
-                    <span className="text-[10px] leading-none text-gray-400 mb-1">Download on the</span>
-                    <span className="text-sm font-bold text-white leading-none">App Store</span>
-                  </div>
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=com.thedelivery.driver_app" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-black border border-gray-700 hover:border-white px-4 py-3 rounded-xl transition-all w-full justify-center">
-                  <Play size={20} className="text-white fill-white ml-1" />
-                  <div className="flex flex-col text-left ml-1">
-                    <span className="text-[10px] leading-none text-gray-400 mb-1">GET IT ON</span>
-                    <span className="text-sm font-bold text-white leading-none">Google Play</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================
-          SECTION 3: HOW IT WORKS
-          ========================================= */}
-      <section className="py-24 bg-white border-t border-gray-100">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-secondary mb-4">How The Delivery Works</h2>
-            <p className="text-neutral-subtle max-w-2xl mx-auto text-lg">A seamless, 3-sided marketplace that connects your city in real-time.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            <div className="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-200 -translate-y-1/2 z-0"></div>
-            
-            <div className="relative z-10 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center flex flex-col items-center">
-              <div className="w-16 h-16 bg-accent-cyan/10 rounded-full flex items-center justify-center text-accent-cyan mb-6"><ShoppingBag size={32} /></div>
-              <h3 className="text-xl font-bold text-secondary mb-2">1. Customers Browse</h3>
-              <p className="text-gray-600 text-sm">Local shoppers open the app to discover nearby stores, restaurants, and everyday essentials.</p>
-            </div>
-
-            <div className="relative z-10 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center flex flex-col items-center">
-              <div className="w-16 h-16 bg-accent-green/10 rounded-full flex items-center justify-center text-accent-green mb-6"><Store size={32} /></div>
-              <h3 className="text-xl font-bold text-secondary mb-2">2. Stores Get Orders</h3>
-              <p className="text-gray-600 text-sm">Partner businesses receive the order on their dashboard, prepare it, and mark it ready for pickup.</p>
-            </div>
-
-            <div className="relative z-10 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center flex flex-col items-center">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-6"><Bike size={32} /></div>
-              <h3 className="text-xl font-bold text-secondary mb-2">3. Drivers Deliver</h3>
-              <p className="text-gray-600 text-sm">A local driver collects the order and delivers it fast, with real-time tracking for everyone.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================
-          SECTION 4: WHY THIS IS DIFFERENT
-          ========================================= */}
-      <section className="py-24 bg-neutral-background border-t border-gray-100">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-secondary mb-4">Grow beyond your own website.</h2>
-            <p className="text-neutral-subtle max-w-2xl mx-auto text-lg">
-              We help local stores get discovered—not only delivered.
-            </p>
-          </div>
-
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
-              <h3 className="text-2xl font-bold text-gray-700 mb-6">A Standard Online Store</h3>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3 text-gray-600">
-                  <X className="text-red-400 shrink-0 mt-1" size={20} />
-                  <span>You rely only on people who already know your brand and search for you.</span>
-                </li>
-                <li className="flex items-start gap-3 text-gray-600">
-                  <X className="text-red-400 shrink-0 mt-1" size={20} />
-                  <span>You pay for all your own traffic and marketing.</span>
-                </li>
-                <li className="flex items-start gap-3 text-gray-600">
-                  <X className="text-red-400 shrink-0 mt-1" size={20} />
-                  <span>You have to figure out local delivery logistics yourself.</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-secondary p-8 rounded-2xl border border-secondary shadow-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-accent-cyan/10 rounded-full blur-3xl"></div>
-              <div className="absolute bottom-0 left-0 w-32 h-32 bg-primary/20 rounded-full blur-3xl"></div>
-              
-              <h3 className="text-2xl font-bold text-white mb-6 relative z-10">The Delivery Marketplace</h3>
-              <ul className="space-y-4 relative z-10">
-                <li className="flex items-start gap-3 text-gray-200">
-                  <Check className="text-accent-green shrink-0 mt-1" size={20} />
-                  <span>Customers discover you while browsing categories in our app.</span>
-                </li>
-                <li className="flex items-start gap-3 text-gray-200">
-                  <Check className="text-accent-green shrink-0 mt-1" size={20} />
-                  <span>You get impulse orders from nearby shoppers looking for convenience.</span>
-                </li>
-                <li className="flex items-start gap-3 text-gray-200">
-                  <Check className="text-accent-green shrink-0 mt-1" size={20} />
-                  <span>You get instant access to our fleet of local drivers.</span>
-                </li>
-              </ul>
-              <div className="mt-8 pt-8 border-t border-gray-700 relative z-10">
-                {/* CHANGED THIS LINK */}
-                <Link href="/vendor-benefits" className="text-primary font-bold hover:text-white transition-colors flex items-center gap-2">
-                  See All Store Benefits &rarr;
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================
-          SECTION 5: CATEGORY GRID
-          ========================================= */}
-      <section className="py-24 bg-white border-t border-gray-100">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-secondary mb-4">Everything your city needs, delivered.</h2>
-            <p className="text-neutral-subtle max-w-2xl mx-auto text-lg">
-              Explore the wide variety of local stores available on our platform.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
-            {[
-              { name: "Restaurants", icon: Utensils, color: "text-orange-500", bg: "bg-orange-50" },
-              { name: "Grocery", icon: ShoppingCart, color: "text-green-500", bg: "bg-green-50" },
-              { name: "Spaza Shops", icon: Store, color: "text-blue-500", bg: "bg-blue-50" },
-              { name: "Florists & Gifts", icon: Flower, color: "text-pink-500", bg: "bg-pink-50" },
-              { name: "Pharmacy OTC", icon: Pill, color: "text-teal-500", bg: "bg-teal-50" },
-              { name: "Parcel Delivery", icon: Package, color: "text-purple-500", bg: "bg-purple-50" },
-              { name: "Butchers", icon: Beef, color: "text-red-500", bg: "bg-red-50" },
-              { name: "Water Delivery", icon: Droplet, color: "text-cyan-500", bg: "bg-cyan-50" },
-              { name: "Baby Stores", icon: Baby, color: "text-indigo-500", bg: "bg-indigo-50" },
-              { name: "Books & Stat.", icon: BookOpen, color: "text-amber-600", bg: "bg-amber-50" },
-              { name: "Pet Supplies", icon: Dog, color: "text-amber-800", bg: "bg-orange-50" },
-              { name: "Tech & Elec.", icon: Smartphone, color: "text-slate-600", bg: "bg-slate-100" },
-              { name: "Bakery", icon: Cake, color: "text-yellow-600", bg: "bg-yellow-50" },
-              { name: "Beauty", icon: Sparkles, color: "text-rose-500", bg: "bg-rose-50" },
-              { name: "Home Essentials", icon: HomeIcon, color: "text-emerald-600", bg: "bg-emerald-50" },
-            ].map((cat, index) => (
-              <a 
-                key={index}
-                href="/categories" 
-                className="bg-neutral-background p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md hover:border-primary/30 transition-all flex flex-col items-center justify-center text-center gap-3 group"
-              >
-                <div className={`w-14 h-14 rounded-full ${cat.bg} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                  <cat.icon className={cat.color} size={28} />
-                </div>
-                <span className="font-semibold text-secondary text-sm">{cat.name}</span>
-              </a>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {departments.map(({name, icon: Icon, tone}) => (
+              <Link key={name} href={{pathname: "/categories", query: {department: name}}} className="flex min-w-0 flex-col items-start gap-3 rounded-2xl border border-[#dce1db] p-4 hover:border-[#647769]">
+                <span className={`rounded-xl p-2.5 ${tone}`}><Icon size={26} aria-hidden="true" /></span>
+                <span className="font-semibold leading-snug">{name}</span>
+              </Link>
             ))}
           </div>
-
-          <div className="text-center mt-12">
-            <a href="/categories" className="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-8 py-3 rounded-2xl transition-all">
-              Explore All Categories
-            </a>
-          </div>
         </div>
       </section>
-
-      {/* =========================================
-          SECTION 6: BLOG PREVIEW
-          ========================================= */}
-      <section className="py-24 bg-neutral-background border-t border-gray-100">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary font-bold px-4 py-2 rounded-full text-sm mb-6">
-                <Newspaper size={16} /> Local Delivery Guides
+      <section id="apps" className="mx-auto max-w-7xl scroll-mt-16 px-5 py-12 sm:px-8 md:py-16">
+        <h2 className="text-3xl font-bold tracking-tight">Choose your app</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {apps.map(app => (
+            <article key={app.android} className="flex flex-col rounded-2xl border border-[#deded1] bg-white p-6">
+              <h3 className="text-xl font-bold">{app.title}</h3>
+              <p className="mt-2 flex-1 leading-relaxed text-[#49534d]">{app.detail}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <a aria-label={`${app.title} on Google Play`} className="inline-flex min-h-11 items-center rounded-full bg-secondary px-4 font-semibold text-white" href={`https://play.google.com/store/apps/details?id=${app.android}`}>Google Play</a>
+                <a aria-label={`${app.title} on the App Store`} className="inline-flex min-h-11 items-center rounded-full border border-[#b5beb4] px-4 font-semibold" href={`https://apps.apple.com/za/app/${app.ios}`}>App Store</a>
               </div>
-              <h2 className="text-4xl font-bold text-secondary mb-4">
-                Grocery, restaurant, pharmacy, florist and delivery guides for South African cities.
-              </h2>
-              <p className="text-neutral-subtle text-lg leading-relaxed mb-8">
-                Explore practical local guides that help customers find nearby grocery stores, restaurants, pharmacies, florists, takeaways and delivery options.
-              </p>
-              <Link href="/blog" className="inline-flex items-center gap-2 bg-secondary hover:bg-secondary-dark text-white px-6 py-3 rounded-xl font-bold transition-all">
-                Visit the Blog <ChevronRight size={18} />
-              </Link>
-            </div>
-
-            <article className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-shadow">
-              <Link href="/blog/delivery-app-polokwane-sandton-midrand-randburg-rosebank-centurion" className="block">
-                <div className="relative aspect-[16/9] bg-gray-100">
-                  <Image
-                    src="/images/blog/delivery-app-polokwane-sandton-midrand-randburg-rosebank-centurion.png"
-                    alt="Customer browsing local delivery app categories with groceries, flowers, parcels and delivery rider nearby"
-                    fill
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              </Link>
-              <div className="p-6 md:p-8">
-                <p className="text-sm font-bold uppercase tracking-wide text-primary mb-3">
-                  Latest guide
-                </p>
-                <h3 className="text-2xl font-bold text-secondary leading-tight mb-4">
-                  <Link href="/blog/delivery-app-polokwane-sandton-midrand-randburg-rosebank-centurion" className="hover:text-primary transition-colors">
-                    The Delivery App for Polokwane, Sandton, Midrand and More
-                  </Link>
-                </h3>
-                <p className="text-gray-600 leading-relaxed mb-6">
-                  A local delivery app guide covering customers, stores, drivers, groceries, restaurants, pharmacies, flowers, parcels and more.
-                </p>
-                <Link href="/blog/delivery-app-polokwane-sandton-midrand-randburg-rosebank-centurion" className="inline-flex items-center gap-2 text-primary font-bold hover:text-primary-dark transition-colors">
-                  Read the guide <ChevronRight size={18} />
-                </Link>
-              </div>
+              {app.link && <a href={app.link} className="mt-4 self-start font-semibold underline underline-offset-4">{app.action}</a>}
             </article>
-          </div>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 font-semibold">
+          <Link className="underline underline-offset-4" href="/contact-us">Track an order or get help</Link>
+          <Link className="underline underline-offset-4" href="/blog">Local delivery guides</Link>
+          <Link className="underline underline-offset-4" href="/vendor-benefits">Store benefits</Link>
         </div>
       </section>
-
     </div>
   );
 }

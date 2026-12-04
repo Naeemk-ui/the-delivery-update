@@ -94,13 +94,14 @@ export default function RootLayout({
 
         <TrackingEvents />
 
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-white focus:p-3">Skip to content</a>
         <Header />
 
-        <main className="flex-grow">{children}</main>
-
-        <Footer />
+        <main id="main-content" className="flex-grow">{children}</main>
 
         <Chatbot />
+
+        <Footer />
       </body>
     </html>
   );

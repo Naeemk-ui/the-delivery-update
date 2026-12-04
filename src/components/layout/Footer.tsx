@@ -25,7 +25,7 @@ export default function Footer() {
               The <span className="text-primary">Delivery</span>
             </h2>
             <p className="text-sm leading-relaxed mb-6">
-              South Africa&apos;s premier local marketplace connecting shoppers with the best neighborhood stores, restaurants, and fast local drivers.
+              Order from shops and restaurants that deliver to your address in South Africa.
             </p>
             
             {/* App Store / Play Store CSS Badges */}
@@ -59,16 +59,16 @@ export default function Footer() {
 
             {/* Social Icons */}
             <div className="flex space-x-4">
-              <a href="https://www.facebook.com/profile.php?id=61572739426503" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+              <a aria-label="The Delivery on Facebook" href="https://www.facebook.com/profile.php?id=61572739426503" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
                 <Facebook size={18} />
               </a>
-              <a href="https://www.instagram.com/shop.the.delivery/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+              <a aria-label="The Delivery on Instagram" href="https://www.instagram.com/shop.the.delivery/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
                 <Instagram size={18} />
               </a>
-              <a href="https://x.com/thedeliveryza" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+              <a aria-label="The Delivery on X" href="https://x.com/thedeliveryza" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
                 <Twitter size={18} />
               </a>
-              <a href="https://www.tiktok.com/@shop.thedelivery" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+              <a aria-label="The Delivery on TikTok" href="https://www.tiktok.com/@shop.thedelivery" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
                 {/* Custom TikTok SVG since Lucide doesn't have one natively */}
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />

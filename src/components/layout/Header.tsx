@@ -1,144 +1,53 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronRight, Smartphone, Store, Bike } from "lucide-react";
+import { Menu, X } from "lucide-react";
+
+const links = [
+  { name: "Departments", href: "/categories" },
+  { name: "For stores", href: "/for-stores" },
+  { name: "For drivers", href: "/for-drivers" },
+  { name: "How it works", href: "/how-it-works" },
+  { name: "Help", href: "/contact-us" },
+];
 
 export default function Header() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-
-  // Add a subtle shadow when scrolling down
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "For Stores", href: "/for-stores" },
-    { name: "For Drivers", href: "/for-drivers" },
-    { name: "How It Works", href: "/how-it-works" },
-    { name: "Categories", href: "/categories" },
-    { name: "Blog", href: "/blog" },
-  ];
-
+    if (!open) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+  const navLinks = links.map(link => (
+    <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined}
+      onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center rounded-lg px-3 font-semibold hover:bg-white/10 aria-[current=page]:underline">{link.name}</Link>
+  ));
   return (
-    <header 
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? "bg-secondary shadow-xl py-3" : "bg-secondary py-5"
-      }`}
-    >
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center">
-          
-          {/* Logo */}
-          <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="text-2xl font-bold text-white tracking-tight flex items-center gap-1">
-            The<span className="text-primary">Delivery</span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link) => {
-              const isActive =
-                link.href === "/blog"
-                  ? pathname.startsWith("/blog")
-                  : pathname === link.href;
-
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-sm font-semibold transition-colors hover:text-primary ${
-                    isActive ? "text-primary" : "text-gray-300"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Desktop CTA Buttons */}
-          <div className="hidden lg:flex items-center gap-3">
-            {/* Download App */}
-            <Link href="/#apps" className="flex items-center gap-1 text-sm font-bold text-white hover:text-primary transition-colors mr-2">
-              <Smartphone size={16} /> Download App
-            </Link>
-            
-            {/* Drive With Us */}
-            <a href="https://thedelivery.co.za/deliveryman/apply" target="_blank" rel="noopener noreferrer" className="bg-white/10 hover:bg-white/20 border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1">
-              <Bike size={16} /> Drive With Us
-            </a>
-
-            {/* Partner Store */}
-            <a href="https://thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md flex items-center gap-1">
-              <Store size={16} /> Partner Your Store
-            </a>
-          </div>
-
-          {/* Mobile Menu Toggle Button */}
-          <button 
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden text-white p-2 focus:outline-none"
-            aria-label="Toggle Menu"
-          >
-            {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
-
+    <header className="fixed inset-x-0 top-0 z-50 bg-secondary text-white">
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-1 px-3 sm:gap-3 sm:px-8">
+        <Link href="/" aria-label="The Delivery home" onClick={() => setOpen(false)} className="inline-flex shrink-0 items-center gap-2 font-bold tracking-tight">
+          <Image alt="" src="/icon.svg" width={30} height={30} unoptimized /><span className="text-lg sm:text-xl">The Delivery</span>
+        </Link>
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">{navLinks}</nav>
+        <div className="flex items-center gap-2">
+          <a href="https://shop.thedelivery.co.za/" className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ffaf66] px-3 sm:px-4 text-sm font-bold text-secondary hover:bg-[#ffbf84]">Shop now</a>
+          <button ref={toggle} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className="inline-grid size-11 place-items-center rounded-lg lg:hidden">{open ? <X/> : <Menu/>}</button>
         </div>
       </div>
-
-      {/* Mobile Navigation Dropdown */}
-      <div 
-        className={`lg:hidden absolute top-full left-0 w-full bg-secondary border-b border-gray-800 transition-all duration-300 overflow-hidden shadow-2xl ${
-          isMobileMenuOpen ? "max-h-screen opacity-100 py-4" : "max-h-0 opacity-0 py-0"
-        }`}
-      >
-        <div className="container mx-auto px-4 flex flex-col space-y-2">
-          {navLinks.map((link) => {
-            const isActive =
-              link.href === "/blog"
-                ? pathname.startsWith("/blog")
-                : pathname === link.href;
-
-            return (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={`block px-4 py-3 rounded-xl font-semibold transition-colors ${
-                  isActive ? "bg-primary/10 text-primary" : "text-gray-300 hover:bg-white/5 hover:text-white"
-                }`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
-          
-          <div className="h-px bg-gray-800 my-4"></div>
-          
-          <Link href="/#apps" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-gray-300 font-semibold hover:bg-white/5 rounded-xl">
-            <div className="flex items-center gap-2"><Smartphone size={18} /> Download App</div>
-            <ChevronRight size={18} />
-          </Link>
-          
-          <a href="https://thedelivery.co.za/deliveryman/apply" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-4 py-3 text-white bg-white/5 hover:bg-white/10 font-semibold rounded-xl mt-2 border border-white/10">
-            <div className="flex items-center gap-2"><Bike size={18} /> Drive With Us</div>
-            <ChevronRight size={18} />
-          </a>
-
-          <a href="https://thedelivery.co.za/vendor/apply" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-4 py-3 bg-primary text-white font-bold rounded-xl mt-2 shadow-lg">
-            <div className="flex items-center gap-2"><Store size={18} /> Partner Your Store</div>
-            <ChevronRight size={18} />
-          </a>
-        </div>
-      </div>
+      {open && <nav id="mobile-navigation" aria-label="Mobile" className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto border-t border-white/20 bg-secondary px-4 pb-4 lg:hidden">
+        {navLinks}<Link href="/#apps" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center px-3 font-semibold">Download the apps</Link>
+      </nav>}
     </header>
   );
 }
