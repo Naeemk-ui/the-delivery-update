@@ -9,9 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^3.0.41",
     "@vercel/analytics": "^2.0.1",
-    "ai": "^6.0.116",
     "framer-motion": "^12.38.0",
     "lucide-react": "^0.577.0",
     "next": "16.4.6",
