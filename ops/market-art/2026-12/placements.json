@@ -1,0 +1,278 @@
+{
+  "banners": [
+    {
+      "id": 4,
+      "image": "market26-banner-4-d251797a1c.webp",
+      "title": "Pharmacy Â· The first-aid cupboard",
+      "default_link": "https://app.thedelivery.co.za/categories/pharmacies",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 5,
+      "image": "market26-banner-5-dc8127f8fb.webp",
+      "title": "Pedros Â· Polokwane CBD Â· Chicken for supper",
+      "type": "store_wise",
+      "data": "17",
+      "default_link": null
+    },
+    {
+      "id": 6,
+      "image": "market26-banner-6-49a7937ade.webp",
+      "title": "Akhalwayaâ€™s Foodlane Â· Whatâ€™s cooking at Foodlane?",
+      "type": "store_wise",
+      "data": "18",
+      "default_link": null
+    },
+    {
+      "id": 7,
+      "image": "market26-banner-7-41d90f2bf0.webp",
+      "title": "Restaurants Â· Your next takeaway",
+      "default_link": "https://app.thedelivery.co.za/categories/restaurants",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 8,
+      "image": "market26-banner-8-bea03c2af3.webp",
+      "title": "Driver partners Â· Deliver with us",
+      "default_link": "https://app.thedelivery.co.za/for-drivers",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 9,
+      "image": "market26-banner-9-2e30fad84a.webp",
+      "title": "Driver partners Â· Drive with Drivo"
+    },
+    {
+      "id": 10,
+      "image": "market26-banner-10-07ff17d5e1.webp",
+      "title": "Local sellers Â· Open your shop",
+      "default_link": "https://app.thedelivery.co.za/for-stores",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 13,
+      "image": "market26-banner-13-21824afc37.webp",
+      "title": "Pharmacy partners Â· List your pharmacy",
+      "default_link": "https://app.thedelivery.co.za/for-stores",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 16,
+      "image": "market26-banner-16-e03c7d75f6.webp",
+      "title": "La Florista Â· Say it with flowers",
+      "type": "store_wise",
+      "data": "33",
+      "default_link": null
+    },
+    {
+      "id": 18,
+      "image": "market26-banner-18-b23ef9c8c5.webp",
+      "title": "Beauty sellers Â· Bring your beauty range",
+      "default_link": "https://app.thedelivery.co.za/for-stores",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 20,
+      "image": "market26-banner-20-5a4b661878.webp",
+      "title": "Pet supplies Â· For paws and whiskers",
+      "default_link": "https://app.thedelivery.co.za/categories/pet-supplies",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 21,
+      "image": "market26-banner-21-bb4e2f6a11.webp",
+      "title": "U Choice hyper Â· The grocery shop",
+      "type": "store_wise",
+      "data": "42",
+      "default_link": null
+    },
+    {
+      "id": 22,
+      "image": "market26-banner-22-5f3ffdf047.webp",
+      "title": "Groceries Â· Fill the fruit bowl",
+      "default_link": "https://app.thedelivery.co.za/categories/groceries",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 23,
+      "image": "market26-banner-23-b5aab58e77.webp",
+      "title": "Beauty & personal care Â· Your daily routine",
+      "default_link": "https://app.thedelivery.co.za/categories/beauty",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 25,
+      "image": "market26-banner-25-fa64471de2.webp",
+      "title": "Grocery sellers Â· Bring your shop online",
+      "default_link": "https://app.thedelivery.co.za/for-stores",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 26,
+      "image": "market26-banner-26-73ad0b5db3.webp",
+      "title": "Books & stationery Â· Find your next read",
+      "default_link": "https://app.thedelivery.co.za/categories/books-and-stationery",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 28,
+      "image": "market26-banner-28-cf01ce3697.webp",
+      "title": "Debonairs Â· Thabo Mbeki St Â· Make it pizza night",
+      "type": "store_wise",
+      "data": "19",
+      "default_link": null
+    },
+    {
+      "id": 29,
+      "image": "market26-banner-29-6dcb01bf1e.webp",
+      "title": "Butcheries Â· Around the braai",
+      "default_link": "https://app.thedelivery.co.za/categories/butcheries",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 30,
+      "image": "market26-banner-30-c760391d0b.webp",
+      "title": "Pharmacy & healthcare Â· Everyday care",
+      "default_link": "https://app.thedelivery.co.za/categories/pharmacies",
+      "type": "default",
+      "data": ""
+    },
+    {
+      "id": 24,
+      "status": 0
+    }
+  ],
+  "modules": [
+    {
+      "id": 3,
+      "icon": "market26-fresh-market-icon-5a8dce613e.webp",
+      "thumbnail": "market26-fresh-market-cover-071aaeb830.webp"
+    },
+    {
+      "id": 4,
+      "icon": "market26-pharmacy-icon-45897ebe03.webp",
+      "thumbnail": "market26-pharmacy-cover-9ac437d2e0.webp"
+    },
+    {
+      "id": 5,
+      "icon": "market26-takeaway-icon-57fa4c75a7.webp",
+      "thumbnail": "market26-takeaway-cover-a9b130fc50.webp"
+    },
+    {
+      "id": 7,
+      "icon": "market26-pet-shop-icon-53cc09be85.webp",
+      "thumbnail": "market26-pet-shop-cover-6092f74820.webp"
+    },
+    {
+      "id": 8,
+      "icon": "market26-flowers-icon-20a3a4925f.webp",
+      "thumbnail": "market26-flowers-cover-d64dced700.webp"
+    },
+    {
+      "id": 11,
+      "icon": "market26-beauty-icon-11e0e15ef5.webp",
+      "thumbnail": "market26-beauty-cover-3decd9c287.webp"
+    },
+    {
+      "id": 13,
+      "icon": "market26-books-icon-d8b54d88dc.webp",
+      "thumbnail": "market26-books-cover-df3dfc1b73.webp"
+    },
+    {
+      "id": 14,
+      "icon": "market26-baby-care-icon-43e802bd11.webp",
+      "thumbnail": "market26-baby-care-cover-7ee48475b1.webp"
+    },
+    {
+      "id": 17,
+      "icon": "market26-parcel-icon-c7cc9ec15a.webp",
+      "thumbnail": "market26-parcel-cover-33b9739df7.webp"
+    }
+  ],
+  "module_wise_banners": [
+    {
+      "id": 1,
+      "value": "market26-strip-1-0cd6bc4b1c.webp"
+    },
+    {
+      "id": 8,
+      "value": "market26-strip-8-92d2eea8f9.webp"
+    },
+    {
+      "id": 9,
+      "value": "market26-strip-9-9df842577e.webp"
+    },
+    {
+      "id": 10,
+      "value": "market26-strip-10-5409de70ee.webp"
+    },
+    {
+      "id": 16,
+      "value": "market26-strip-16-b9216974d6.webp"
+    },
+    {
+      "id": 17,
+      "value": "market26-strip-17-58508a64b6.webp"
+    },
+    {
+      "id": 18,
+      "value": "market26-strip-18-6777e7593d.webp"
+    },
+    {
+      "id": 19,
+      "value": "market26-strip-19-0b6db1c972.webp"
+    },
+    {
+      "id": 20,
+      "value": "market26-strip-20-d67f52fc61.webp"
+    },
+    {
+      "id": 21,
+      "value": "market26-strip-21-2001aa375e.webp"
+    },
+    {
+      "id": 22,
+      "value": "market26-strip-22-1e737fa036.webp"
+    },
+    {
+      "id": 2,
+      "value": "Choose a collection point"
+    },
+    {
+      "id": 3,
+      "value": "Enter the pickup and drop-off addresses to check service for your route."
+    },
+    {
+      "id": 4,
+      "value": "Review your quote"
+    },
+    {
+      "id": 5,
+      "value": "Check the parcel details and delivery charge before booking."
+    },
+    {
+      "id": 6,
+      "value": "Follow your parcel"
+    },
+    {
+      "id": 7,
+      "value": "Open your parcel order for the latest delivery status."
+    },
+    {
+      "id": 11,
+      "value": "How parcel delivery works"
+    }
+  ]
+}
