@@ -1,3 +1,4 @@
+import { departments } from "@/lib/departments";
 import { MetadataRoute } from 'next';
 import { blogPosts, siteUrl } from '@/lib/blog-posts';
 
@@ -45,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    ...departments.map(d => ({ url: `${siteUrl}/categories/${d.slug}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     ...blogPosts.map((post) => ({
       url: `${siteUrl}/blog/${post.slug}`,
       lastModified: new Date(post.modifiedDate),

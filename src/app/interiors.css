@@ -1,0 +1,769 @@
+@font-face {
+  font-family: "Market Serif";
+  src: url("/fonts/dm-serif-text-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+.market-page {
+  padding-top: 4rem;
+  background: #faf9f5;
+  color: #172b2b;
+}
+.market-wrap {
+  width: min(100% - 2.5rem, 75rem);
+  margin-inline: auto;
+}
+.market-page :is(section, nav, aside, a, input, ol, li, div),
+.journal > * {
+  min-width: 0;
+}
+.market-page :is(h1, h2, h3, p),
+.journal :is(h1, p) {
+  margin-block: 0;
+}
+.market-page h1,
+.journal h1 {
+  font: 400 clamp(3.2rem, 6.2vw, 6.5rem) / 0.98 "Market Serif", Georgia, serif;
+  letter-spacing: -0.046em;
+  text-wrap: balance;
+}
+.market-page h2 {
+  font-size: clamp(1.75rem, 3vw, 2.8rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.market-page h3 {
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.market-page p,
+.journal p {
+  line-height: 1.55;
+}
+.section-name {
+  font-size: 0.75rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.market-page .section-name,
+.journal .section-name {
+  margin-bottom: 1rem;
+}
+.market-page .market-intro,
+.journal .market-intro {
+  max-width: 34rem;
+  margin-top: 1.15rem;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+.market-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.market-actions,
+.market-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.7rem;
+}
+.market-page .market-button,
+.market-link,
+.back-link,
+.market-links a {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 680;
+}
+.market-page .market-button {
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background: #16372f;
+  color: white;
+  line-height: 1.2;
+}
+.market-page .market-button:hover {
+  background: #294e43;
+}
+.market-page .light-button {
+  background: #f5c995;
+  color: #14271e;
+}
+.market-page .light-button:hover {
+  background: #ffdbb2;
+}
+.market-link,
+.market-links a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.market-link:hover,
+.market-links a:hover {
+  text-decoration-thickness: 2px;
+}
+.market-page :focus-visible,
+.journal :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.market-actions,
+.market-links {
+  margin-block-start: 1.5rem;
+}
+.market-section {
+  padding-block: clamp(2.8rem, 6vw, 5rem);
+}
+.market-page [id] {
+  scroll-margin-top: 5rem;
+}
+.directory {
+  background: #f4eadc;
+}
+.directory-cover {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 3%;
+  align-items: center;
+  padding-block: clamp(2rem, 4.5vw, 4.5rem);
+}
+.directory-cover .market-button,
+.department-copy .market-button {
+  margin-top: 1.5rem;
+}
+.directory-photos {
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: 0.65rem;
+  align-items: center;
+}
+.directory-cover h1 { max-width: 9ch; }
+.directory-photos a {
+  width: 100%;
+  position: relative;
+  border-radius: 0.55rem;
+  overflow: hidden;
+}
+.directory-photos a:first-child {
+  aspect-ratio: 0.86;
+}
+.directory-photos a:last-child {
+  aspect-ratio: 0.72;
+}
+.directory-photos span,
+.journal-feature > span {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.7rem;
+  padding: 0.4rem 0.75rem;
+  background: #fff8eb;
+  border-radius: 0.3rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.directory-photos a:hover span,
+.journal-feature:hover > span {
+  text-decoration: underline;
+}
+.directory-list,
+.help-body {
+  background: #fff;
+}
+.directory-search {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.directory-search > div {
+  width: min(100%, 25rem);
+}
+.directory-search label {
+  display: block;
+  font-weight: 650;
+  font-size: 0.875rem;
+  margin-bottom: 0.35rem;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid #8b9b92;
+  padding-inline: 0.8rem;
+  border-radius: 0.4rem;
+}
+.search-box input {
+  width: 100%;
+  min-height: 2.85rem;
+}
+.count-line {
+  margin-top: 1.2rem !important;
+  font-size: 0.85rem;
+  color: #4d5d53;
+}
+.department-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 0.8rem 1rem;
+}
+.department-tile {
+  display: block;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.department-tile .market-photo {
+  aspect-ratio: 1.85;
+  height: auto;
+  object-fit: cover;
+}
+.department-tile > div {
+  padding: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+.department-tile h3 {
+  font-size: 1rem;
+}
+.department-tile:hover h3 {
+  text-decoration: underline;
+}
+.department-cover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4%;
+  padding-block: clamp(1.2rem, 4vw, 4rem);
+}
+.department-copy .back-link {
+  font-size: 0.88rem;
+  margin-bottom: clamp(0.5rem, 2vw, 2rem);
+}
+.department-cover > .market-photo {
+  aspect-ratio: 1.2;
+  height: auto;
+  border-radius: 0.45rem;
+}
+.address-note {
+  font-size: 0.82rem;
+  margin-top: 0.65rem !important;
+}
+.department-notes,
+.driver-next,
+.estimate,
+.help-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.8fr;
+  gap: 8%;
+  padding-block: clamp(2.7rem, 5vw, 5rem);
+}
+.department-notes h2 {
+  font-size: 1.45rem;
+}
+.example-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.3rem;
+}
+.example-list li {
+  border: 1px solid #aebbb1;
+  border-radius: 1.5rem;
+  padding: 0.35rem 0.85rem;
+}
+.department-notes nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 2.7rem;
+  border-bottom: 1px solid #dce1d9;
+}
+.department-notes nav h2 {
+  margin-bottom: 0.6rem;
+}
+.merchant-cover {
+  background: #f6dfac;
+}
+.merchant-cover-grid,
+.driver-cover-grid,
+.about-cover {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: 7%;
+}
+.merchant-cover-grid {
+  padding-block: 2.3rem;
+}
+.seller-picture {
+  aspect-ratio: 1.27;
+  overflow: hidden;
+  border-radius: 6rem 0.4rem 0.4rem 0.4rem;
+}
+.merchant h1 {
+  max-width: 9ch;
+  color: #432d20;
+}
+.section-heading {
+  max-width: 42rem;
+}
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 1.75rem;
+}
+.step-grid > * {
+  border-top: 1px solid #b2b7a8;
+  padding-top: 1.2rem;
+}
+.step-grid h3,
+.step-grid h2 {
+  margin-top: 0.6rem;
+  font-size: 1.28rem;
+}
+.step-grid p,
+.driver-check p,
+.help-grid aside p,
+.tools-feature p,
+.about-story p {
+  margin-top: 0.65rem;
+  line-height: 1.63;
+}
+.estimate-band {
+  background: #ebeee4;
+}
+.estimate {
+  grid-template-columns: 0.85fr 1fr;
+}
+.estimate > div > p:not(.section-name) {
+  margin-top: 0.8rem;
+}
+.estimate-controls {
+  background: #fff;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border-radius: 0.6rem;
+}
+.estimate-field {
+  display: block;
+  margin-bottom: 0.85rem;
+}
+.estimate-field > span,
+.estimate-result,
+.estimate-month {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.estimate-field > span {
+  font-size: 0.94rem;
+}
+.estimate-field input {
+  width: 100%;
+  accent-color: #1c5a46;
+  min-height: 2rem;
+  cursor: pointer;
+}
+.estimate-result,
+.estimate-month {
+  padding-top: 0.6rem;
+  border-top: 1px solid #cbd5c6;
+  font-size: 0.9rem;
+}
+.estimate-result output {
+  font-size: clamp(1.55rem, 3vw, 2.4rem);
+  font-weight: 750;
+  color: #164d36;
+  white-space: nowrap;
+}
+.estimate-month {
+  margin-top: 0.65rem;
+}
+.driver-cover {
+  background: #163f40;
+  color: #f8f8ec;
+}
+.driver-cover-grid {
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: 5%;
+}
+.driver-copy {
+  padding-block: clamp(2.2rem, 5vw, 4.5rem);
+}
+.driver-cover h1 {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-weight: 760;
+  letter-spacing: -0.065em;
+  max-width: 11ch;
+}
+.driver-cover-grid > .market-photo {
+  align-self: stretch;
+  min-height: 100%;
+  max-height: 31rem;
+}
+.check-list {
+  margin-top: 1.1rem;
+}
+.check-list li {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+  align-items: start;
+}
+.check-list svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+.driver-check,
+.help-grid aside {
+  background: #e7ebe1;
+  padding: clamp(1.25rem, 3vw, 2.3rem);
+  border-radius: 0.45rem;
+  align-self: start;
+}
+.driver-check h2,
+.help-grid aside h2 {
+  font-size: 1.65rem;
+}
+.driver-check .market-link {
+  margin-top: 0.6rem;
+}
+.help {
+  background: #e9edf6;
+  color: #1c2944;
+}
+.help-head {
+  padding-block: clamp(2rem, 5vw, 4.8rem);
+  display: grid;
+  grid-template-columns: 1.15fr 0.75fr;
+  align-items: center;
+  gap: 7%;
+}
+.help h1,
+.tools-page h1 {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.065em;
+}
+.tracking-card {
+  border-radius: 0.7rem;
+  background: #25354f;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  color: white;
+}
+.tracking-card h2 {
+  margin-top: 0.8rem;
+  font-size: 1.8rem;
+}
+.tracking-card p {
+  margin: 0.6rem 0 1rem;
+}
+.topic-list {
+  margin-top: 1rem;
+}
+.topic-list details {
+  border-bottom: 1px solid #cdd1d9;
+  padding-block: 0.2rem;
+}
+.topic-list summary {
+  cursor: pointer;
+  padding: 0.9rem 0;
+  font-weight: 675;
+}
+.topic-list details[open] {
+  padding-bottom: 0.8rem;
+}
+.topic-list p {
+  max-width: 34rem;
+}
+.help-grid aside {
+  background: #f2f3f8;
+}
+.help-grid aside h2,
+.help-grid aside h3 {
+  margin-top: 0.6rem;
+}
+.help-grid aside hr {
+  margin: 1rem 0;
+  border-color: #cbd0db;
+}
+.email {
+  overflow-wrap: anywhere;
+}
+.policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin-top: 0.6rem;
+}
+.policy-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.6rem;
+}
+.guide {
+  background: #f1eee2;
+}
+.guide-heading,
+.tools-title {
+  padding-block: clamp(1.8rem, 4vw, 3.6rem);
+}
+.guide-heading h1 {
+  max-width: 15ch;
+}
+.guide-flow,
+.tools-feature,
+.journal {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+.guide-flow > .market-photo {
+  aspect-ratio: 1.4;
+  height: auto;
+  border-radius: 0.45rem;
+}
+.guide-flow ol li {
+  display: flex;
+  align-items: start;
+  gap: 0.9rem;
+  padding-block: 1.15rem;
+  border-top: 1px solid #b7b6a6;
+}
+.guide-flow ol li > span {
+  font-family: "Market Serif", Georgia, serif;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.guide-flow h2 {
+  font-size: 1.45rem;
+}
+.guide-flow p {
+  margin-top: 0.38rem;
+}
+.guide-links {
+  padding-bottom: 3rem;
+}
+.tools-page {
+  background: #edf1e8;
+}
+.tools-title h1 {
+  max-width: 16ch;
+}
+.tools-feature {
+  background: #263d2f;
+  color: #f8f9ef;
+  gap: 0;
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+.tools-feature > div {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.tools-feature .market-photo {
+  min-height: 100%;
+  max-height: 24rem;
+}
+.tools-feature .market-button {
+  background: #f5dfae;
+  color: #263d2f;
+  margin-top: 1.2rem;
+}
+.tools-page .step-grid {
+  margin-top: 0;
+}
+.about {
+  background: #f2dfc9;
+}
+.about-cover {
+  padding-block: 2rem;
+  grid-template-columns: 1.3fr 0.7fr;
+}
+.about-cover .market-photo {
+  height: clamp(18rem, 35vw, 28rem);
+  object-position: center 38%;
+  border-radius: 0.3rem;
+}
+.about-story {
+  background: white;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.about-story p {
+  max-width: 48rem;
+}
+.journal {
+  padding-block: clamp(1.2rem, 3vw, 2.5rem);
+  color: #472e31;
+}
+.journal h1 {
+  max-width: 11ch;
+}
+.journal-feature {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.4rem;
+}
+.journal-feature img {
+  width: 100%;
+  aspect-ratio: 2.15;
+  object-fit: cover;
+}
+@media (max-width: 880px) {
+  .department-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .market-wrap {
+    width: min(100% - 2rem, 75rem);
+  }
+}
+@media (max-width: 700px) {
+  .directory-cover,
+  .department-cover,
+  .merchant-cover-grid,
+  .driver-cover-grid,
+  .help-head,
+  .driver-next,
+  .estimate,
+  .help-grid,
+  .department-notes,
+  .guide-flow,
+  .tools-feature,
+  .about-cover,
+  .journal {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+  .market-page h1,
+  .journal h1 {
+    font-size: clamp(2.75rem, 11vw, 4.4rem);
+  }
+  .directory-cover {
+    padding-block: 1.7rem;
+  }
+  .directory-cover h1 { max-width: 12ch; }
+  .directory-photos a:first-child,
+  .directory-photos a:last-child {
+    aspect-ratio: 1.52;
+  }
+  .directory-photos {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .directory-photos span {
+    left: 0.35rem;
+    bottom: 0.35rem;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.4rem;
+  }
+  .directory-search {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .directory-search > div {
+    width: 100%;
+  }
+  .department-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .department-tile > div {
+    padding: 0.65rem;
+  }
+  .department-tile h3 {
+    font-size: 0.88rem;
+  }
+  .department-tile svg {
+    flex-shrink: 0;
+    width: 15px;
+  }
+  .department-cover .market-photo,
+  .seller-picture {
+    aspect-ratio: 1.82;
+  }
+  .department-copy .back-link {
+    margin-bottom: 0.6rem;
+  }
+  .department-copy .section-name {
+    margin-bottom: 0.55rem;
+  }
+  .department-cover .market-button,
+  .directory-cover .market-button {
+    margin-top: 0.9rem;
+  }
+  .step-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .merchant-cover-grid {
+    padding-block: 1.65rem;
+  }
+  .seller-picture {
+    border-top-left-radius: 3rem;
+  }
+  .merchant h1 {
+    max-width: 11ch;
+  }
+  .driver-cover-grid {
+    gap: 0;
+  }
+  .driver-copy {
+    padding: 1.75rem 0 1.2rem;
+  }
+  .driver-cover-grid > .market-photo {
+    min-height: 0;
+    aspect-ratio: 1.95;
+    height: auto;
+    max-height: none;
+    margin-bottom: 1rem;
+    border-radius: 0.3rem;
+  }
+  .tracking-card {
+    padding: 1.25rem;
+  }
+  .help-grid,
+  .estimate,
+  .driver-next {
+    padding-block: 2.2rem;
+  }
+  .help-grid aside {
+    margin-top: 0.5rem;
+  }
+  .guide-flow > .market-photo,
+  .tools-feature .market-photo {
+    aspect-ratio: 1.85;
+    min-height: 0;
+    height: auto;
+  }
+  .tools-feature {
+    gap: 0;
+  }
+  .about-cover .market-photo {
+    height: 14rem;
+    object-position: center 35%;
+  }
+  .market-page .market-intro,
+  .journal .market-intro {
+    margin-top: 0.85rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .market-button,
+  .department-tile,
+  .market-links a {
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+}

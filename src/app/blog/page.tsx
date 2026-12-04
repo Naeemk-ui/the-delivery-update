@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Clock, MapPin, Search } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, MapPin } from "lucide-react";
 import { blogPosts, siteUrl } from "@/lib/blog-posts";
 
 export const metadata: Metadata = {
@@ -93,23 +93,9 @@ export default function BlogPage() {
         }}
       />
 
-      <section className="bg-secondary text-white py-20 lg:py-24">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/15 px-4 py-2 text-sm font-bold text-primary">
-              <Search size={16} />
-              Local SEO Guides
-            </div>
-            <h1 className="mt-6 text-4xl font-bold leading-tight md:text-6xl">
-              The Delivery Blog
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-gray-300 md:text-xl">
-              Helpful local guides for groceries, restaurants, pharmacies,
-              florists, takeaways, store owners and customers looking for local
-              delivery across South Africa.
-            </p>
-          </div>
-        </div>
+      <section className="journal market-wrap">
+        <div><p className="section-name">The Delivery Journal</p><h1>Local delivery guides.</h1><p className="market-intro">Find practical guides to buying, selling and getting around your neighbourhood.</p></div>
+        <Link href={`/blog/${blogPosts[0].slug}`} className="journal-feature"><Image src={blogPosts[0].image.src} alt="" width={640} height={400} sizes="(min-width: 850px) 38vw, 100vw"/><span>Read the local shopping guide <span aria-hidden="true">↗</span></span></Link>
       </section>
 
       <section className="py-16 lg:py-20">
@@ -132,7 +118,7 @@ export default function BlogPage() {
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
             <div className="grid grid-cols-1 gap-8">
-              {blogPosts.map((post, index) => (
+              {blogPosts.slice(1).map((post, index) => (
                 <article
                   key={post.slug}
                   className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"

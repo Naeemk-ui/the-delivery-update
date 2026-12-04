@@ -52,7 +52,7 @@ export type BlogPost = {
   faqs: BlogFaq[];
 };
 
-export const siteUrl = "https://www.thedelivery.co.za";
+export const siteUrl = "https://app.thedelivery.co.za";
 
 export const blogPosts: BlogPost[] = [
   deliveryAppPost,

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { departments as directory } from "@/lib/departments";
 import { ArrowRight, BookOpen, CakeSlice, Flower2, ShoppingBasket, Store, Utensils } from "lucide-react";
 
 const shop = "https://shop.thedelivery.co.za/";
@@ -41,7 +42,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {departments.map(({name, icon: Icon, tone}) => (
-              <Link key={name} href={{pathname: "/categories", query: {department: name}}} className="flex min-w-0 flex-col items-start gap-3 rounded-2xl border border-[#dce1db] p-4 hover:border-[#647769]">
+              <Link key={name} href={`/categories/${directory.find(d => d.name === name)!.slug}`} className="flex min-w-0 flex-col items-start gap-3 rounded-2xl border border-[#dce1db] p-4 hover:border-[#647769]">
                 <span className={`rounded-xl p-2.5 ${tone}`}><Icon size={26} aria-hidden="true" /></span>
                 <span className="font-semibold leading-snug">{name}</span>
               </Link>

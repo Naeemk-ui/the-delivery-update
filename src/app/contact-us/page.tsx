@@ -1,71 +1,90 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: "Delivery Help",
-  description: "Track an order, find refund information, and get help with a seller or driver account.",
+import { ArrowRight, MapPin, Mail, PackageSearch } from "lucide-react";
+export const metadata = {
+  title: "Delivery help",
+  description: "Track an order, check refund options or get help with a seller or driver account.",
+  alternates: { canonical: "/contact-us" },
 };
-
-const helpLinks = [
+const topics = [
   {
-    title: "Track an order",
-    description: "Use your order number and the phone number you entered at checkout.",
-    label: "Track my order",
-    href: "https://shop.thedelivery.co.za/track-order",
-  },
-  {
-    title: "Cancel an order or request a refund",
-    description: "Open the order in your account to see the actions available for its current status.",
-    label: "Open my orders",
+    t: "Change or cancel an order",
+    d: "Open your order in your account to see the actions available at its current stage.",
     href: "https://shop.thedelivery.co.za/profile",
+    label: "Open my orders",
   },
   {
-    title: "Manage your store",
-    description: "Sign in to view verification requirements and manage your products and orders.",
-    label: "Open seller portal",
+    t: "Find refund information",
+    d: "Check which orders qualify for a refund and how the original payment affects timing.",
+    href: "/refund-policy",
+    label: "Read the refund policy",
+  },
+  {
+    t: "Manage a seller account",
+    d: "Sign in to see verification requirements and manage your catalogue, orders and availability.",
     href: "https://thedelivery.co.za/login/seller",
+    label: "Open seller portal",
+  },
+  {
+    t: "Check driver documents",
+    d: "Open Verification documents in the Driver app for your status and any changes requested.",
+    href: "/for-drivers",
+    label: "Driver app and sign-up",
   },
 ];
-
 export default function ContactPage() {
   return (
-    <div className="bg-gray-50 px-4 pt-28 pb-14 sm:pt-32 sm:pb-20">
-      <div className="mx-auto max-w-5xl">
-        <h1 className="mb-4 text-4xl font-bold text-secondary sm:text-5xl">How can we help?</h1>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {helpLinks.map(({ title, description, label, href }) => (
-            <section key={href} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6">
-              <h2 className="text-xl font-bold text-secondary">{title}</h2>
-              <p className="mt-2 mb-5 flex-1 text-gray-700">{description}</p>
-              <a href={href} className="inline-flex items-center gap-1 font-semibold text-secondary underline underline-offset-4">
-                {label} <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            </section>
-          ))}
+    <div className="market-page help">
+      <section className="market-wrap help-head">
+        <div>
+          <p className="section-name">Delivery help</p>
+          <h1>What do you need a hand with?</h1>
+          <p className="market-intro">
+            Follow an order, check a refund or get back into your store or driver account.
+          </p>
         </div>
-        <section className="mt-6 grid gap-5 rounded-2xl border border-gray-200 bg-white p-6 sm:grid-cols-2">
+        <div className="tracking-card">
+          <PackageSearch size={36} />
+          <h2>Where’s my order?</h2>
+          <p>Have your order number and the phone number you used at checkout ready.</p>
+          <a className="market-button light-button" href="https://shop.thedelivery.co.za/track-order">
+            Track my order <ArrowRight size={18} />
+          </a>
+        </div>
+      </section>
+      <div className="help-body">
+        <div className="market-wrap help-grid">
           <div>
-            <h2 className="text-xl font-bold text-secondary">Driver verification</h2>
-            <p className="mt-2 text-gray-700">
-              In the Driver app, open Verification documents to check your status and see any requested changes.
-            </p>
-            <Link href="/for-drivers" className="mt-4 inline-block font-semibold text-secondary underline underline-offset-4">
-              Driver app and signup
-            </Link>
+            <h2>Find your answer</h2>
+            <div className="topic-list">
+              {topics.map((x) => (
+                <details key={x.t}>
+                  <summary>{x.t}</summary>
+                  <p>{x.d}</p>
+                  <Link className="market-link" href={x.href}>
+                    {x.label}
+                    <ArrowRight size={15} />
+                  </Link>
+                </details>
+              ))}
+            </div>
           </div>
-          <div>
-            <h2 className="text-xl font-bold text-secondary">Still need help?</h2>
-            <p className="mt-2 text-gray-700">Include your order number if you have one.</p>
-            <a href="mailto:hello@thedelivery.co.za" className="mt-4 inline-flex items-center gap-2 break-all font-semibold text-secondary underline underline-offset-4">
-              <Mail size={18} aria-hidden="true" /> hello@thedelivery.co.za
+          <aside>
+            <Mail size={25} />
+            <h2>Get in touch</h2>
+            <p>If you still need help, include your order number in your email.</p>
+            <a className="market-link email" href="mailto:hello@thedelivery.co.za">
+              hello@thedelivery.co.za
             </a>
-          </div>
-        </section>
-        <div className="mt-6 flex flex-wrap gap-5 text-sm font-semibold text-secondary">
-          <Link href="/cancellation-policy" className="underline underline-offset-4">Cancellation policy</Link>
-          <Link href="/refund-policy" className="underline underline-offset-4">Refund policy</Link>
-          <Link href="/privacy-policy" className="underline underline-offset-4">Privacy policy</Link>
+            <hr />
+            <MapPin size={22} />
+            <h3>Delivery policies</h3>
+            <div className="policy-links">
+              <Link href="/shipping-policy">Shipping</Link>
+              <Link href="/cancellation-policy">Cancellation</Link>
+              <Link href="/refund-policy">Refunds</Link>
+              <Link href="/privacy-policy">Privacy</Link>
+            </div>
+          </aside>
         </div>
       </div>
     </div>

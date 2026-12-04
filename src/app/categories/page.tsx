@@ -1,20 +1,47 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { departments } from "@/lib/departments";
+import MarketPhoto from "@/components/MarketPhoto";
 import DepartmentFinder from "./DepartmentFinder";
+export const metadata = { title: "Shop by department", alternates: { canonical: "/categories" } };
 
-export default async function Categories({ searchParams }: {
+export default async function Categories({
+  searchParams,
+}: {
   searchParams: Promise<{ department?: string | string[] }>;
 }) {
   const { department } = await searchParams;
   const query = typeof department === "string" ? department.slice(0, 80) : "";
+  const exact = departments.find((d) => d.name.toLowerCase() === query.trim().toLowerCase());
+  if (exact) redirect(`/categories/${exact.slug}`);
   return (
-    <div className="min-h-screen bg-[#faf8f2] pt-16 text-secondary">
-      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 md:py-16">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">Explore departments</h1>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-[#49534d]">Find the kind of shop you need. Your delivery address determines which stores you can order from.</p>
-        <DepartmentFinder key={query} initialQuery={query} />
-        <section className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-secondary p-6 text-white sm:p-8">
-          <div><h2 className="text-2xl font-bold">Who delivers to your door?</h2><p className="mt-2 text-slate-200">Enter your address in the shop to check coverage and availability.</p></div>
-          <a href="https://shop.thedelivery.co.za/" className="inline-flex min-h-12 items-center rounded-full bg-white px-5 font-semibold text-secondary">Check my address</a>
-        </section>
+    <div className="market-page directory">
+      <section className="market-wrap directory-cover">
+        <div>
+          <p className="section-name">Shop by department</p>
+          <h1>What’s on your list?</h1>
+          <p className="market-intro">
+            Explore local shops for your next meal, your next read and the things you use every day.
+          </p>
+          <a className="market-button" href="#department-list">
+            Find a department <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div className="directory-photos">
+          <Link href="/categories/groceries">
+            <MarketPhoto name="fresh-market" alt="" preload sizes="(min-width: 800px) 25vw, 60vw" />
+            <span>Groceries ↗</span>
+          </Link>
+          <Link href="/categories/flowers-and-gifts">
+            <MarketPhoto name="flowers" alt="" sizes="(min-width: 800px) 18vw, 34vw" />
+            <span>Flowers &amp; gifts ↗</span>
+          </Link>
+        </div>
+      </section>
+      <div className="directory-list">
+        <div className="market-wrap">
+          <DepartmentFinder key={query} initialQuery={query} />
+        </div>
       </div>
     </div>
   );

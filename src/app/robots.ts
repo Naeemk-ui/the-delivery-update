@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/private/', '/api/'], // Keeps bots out of your backend routes
     },
-    sitemap: 'https://www.thedelivery.co.za/sitemap.xml',
+    sitemap: 'https://app.thedelivery.co.za/sitemap.xml',
   };
 }

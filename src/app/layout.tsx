@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 
 import "./globals.css";
+import "./interiors.css";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -10,7 +11,7 @@ import TrackingEvents from "@/components/TrackingEvents";
 
 // Localised and competitor-optimised SEO metadata
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.thedelivery.co.za"),
+  metadataBase: new URL("https://app.thedelivery.co.za"),
   title: "The Delivery | South Africa's Local Multi-Store Marketplace",
   description:
     "Customers browse. Stores get orders. Drivers deliver. The Delivery is a local multi-store marketplace and delivery network.",
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     title: "The Delivery | South Africa's Local Multi-Store Marketplace",
     description:
       "Customers browse. Stores get orders. Drivers deliver. The Delivery is a local multi-store marketplace and delivery network.",
-    url: "https://www.thedelivery.co.za",
+    url: "https://app.thedelivery.co.za",
     siteName: "The Delivery",
     locale: "en_ZA",
     type: "website",
